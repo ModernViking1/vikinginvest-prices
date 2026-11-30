@@ -80,6 +80,11 @@ jobs:
           strat = row.get('strategy', '?')
           # Regime-tiered sizing tag (cam_rev): R+ = strong-trend (up-sized 1.5x), R- = rangey (0.75x).
           reg = str(row.get('regime') or '')
+          # cam_rev: alert R+ (strong-trend) executions ONLY; suppress R- (rangey) per owner 2026-11-30.
+          # cam_rev STILL TRADES both tiers — this gates the Telegram alert only, NOT execution. Other
+          # strategies carry no regime tag (reg=='') and are unaffected.
+          if strat == 'cam_rev' and reg != 'strong':
+              print(f"skip cam_rev non-R+ execution alert ({pair} reg={reg!r}) — still trades, just no ping"); raise SystemExit(0)
           reg_tag = ' (R+)' if reg == 'strong' else (' (R-)' if reg == 'range' else '')
           reg_note = {'strong': ' · regime R+ (strong-trend ×1.5)',
                       'range': ' · regime R- (rangey ×0.75)'}.get(reg, '')
