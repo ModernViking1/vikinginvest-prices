@@ -1,10 +1,96 @@
 {
  "schema_version": 1,
- "generated": "2026-11-30T14:00:00+00:00",
- "data_end_ts": 1796047200,
+ "generated": "2026-11-30T15:00:00+00:00",
+ "data_end_ts": 1796050800,
  "raw_signal_count": 17,
- "count": 9,
+ "count": 10,
  "signals": [
+  {
+   "id": "cam_rev:wtiusd:1796049900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "wtiusd",
+   "symbol": "WTIUSD",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 86.7381725,
+   "ref_entry": 84.967,
+   "pivot": 85.498225,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796049900,
+   "created_ts": 1796050800,
+   "expiry_ts": 1796057100,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "fibgz_t"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "fibgz_t:bull"
+   ],
+   "suppressed": 1
+  },
+  {
+   "id": "cam_rev:xagusd:1796049900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "xagusd",
+   "symbol": "XAGUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 41.825815,
+   "ref_entry": 42.928,
+   "pivot": 42.81015,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796049900,
+   "created_ts": 1796050800,
+   "expiry_ts": 1796057100,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:xauusd:1796049900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 3578.5753625,
+   "ref_entry": 3619.735,
+   "pivot": 3617.206125,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796049900,
+   "created_ts": 1796050800,
+   "expiry_ts": 1796057100,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:solusd:1796049000",
    "strategy": "cam_rev",
@@ -22,7 +108,7 @@
    "entry_mode": "limit",
    "demo_only": true,
    "trigger_ts": 1796049000,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796056200,
    "state": "triggered",
    "cofire": [
@@ -50,7 +136,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796043600,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796086800,
    "state": "triggered",
    "cofire": [
@@ -78,7 +164,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796043600,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796086800,
    "state": "triggered",
    "cofire": [
@@ -106,7 +192,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796043600,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796086800,
    "state": "triggered",
    "cofire": [
@@ -134,7 +220,7 @@
    "entry_mode": "limit",
    "demo_only": true,
    "trigger_ts": 1796033700,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796040900,
    "state": "triggered",
    "cofire": [
@@ -162,7 +248,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796033700,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796040900,
    "state": "triggered",
    "cofire": [
@@ -192,7 +278,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796032800,
-   "created_ts": 1796047200,
+   "created_ts": 1796050800,
    "expiry_ts": 1796040000,
    "state": "triggered",
    "cofire": [
@@ -200,64 +286,6 @@
    ],
    "cofire_dirs": [
     "cam_rev:bear"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "engulf_manip:solusd:1795960800",
-   "strategy": "engulf_manip",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "solusd",
-   "symbol": "SOLUSD",
-   "class": "crypto",
-   "dir": "bull",
-   "stop": 68.92292857,
-   "ref_entry": 71.6,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1795960800,
-   "created_ts": 1796047200,
-   "expiry_ts": 1796004000,
-   "state": "triggered",
-   "cofire": [
-    "engulf_manip",
-    "mmove"
-   ],
-   "cofire_dirs": [
-    "engulf_manip:bull",
-    "mmove:bull"
-   ],
-   "suppressed": 1
-  },
-  {
-   "id": "engulf_manip:xrpusd:1795960800",
-   "strategy": "engulf_manip",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "xrpusd",
-   "symbol": "XRPUSD",
-   "class": "crypto",
-   "dir": "bull",
-   "stop": 0.91232,
-   "ref_entry": 0.9412,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1795960800,
-   "created_ts": 1796047200,
-   "expiry_ts": 1796004000,
-   "state": "triggered",
-   "cofire": [
-    "engulf_manip"
-   ],
-   "cofire_dirs": [
-    "engulf_manip:bull"
    ],
    "suppressed": 0
   }
