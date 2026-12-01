@@ -2,9 +2,39 @@
  "schema_version": 1,
  "generated": "2026-12-01T10:00:00+00:00",
  "data_end_ts": 1796119200,
- "raw_signal_count": 33,
- "count": 16,
+ "raw_signal_count": 35,
+ "count": 17,
  "signals": [
+  {
+   "id": "cam_rev:nzdusd:1796119200",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "nzdusd",
+   "symbol": "NZDUSD",
+   "class": "major",
+   "dir": "bear",
+   "stop": 0.54617443,
+   "ref_entry": 0.54426,
+   "pivot": 0.54445925,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796119200,
+   "created_ts": 1796119200,
+   "expiry_ts": 1796126400,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "fibgz_t"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "fibgz_t:bear"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:usoil:1796116500",
    "strategy": "cam_rev",
@@ -26,12 +56,14 @@
    "expiry_ts": 1796123700,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "holygrail_cm_m15"
    ],
    "cofire_dirs": [
-    "cam_rev:bear"
+    "cam_rev:bear",
+    "holygrail_cm_m15:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "cam_rev:wtiusd:1796116500",
@@ -212,7 +244,7 @@
    "symbol": "XRPUSD",
    "class": "crypto",
    "dir": "bull",
-   "stop": 0.91935357,
+   "stop": 0.91935429,
    "ref_entry": 0.9399,
    "pivot": null,
    "rr": 2.0,
