@@ -2,9 +2,65 @@
  "schema_version": 1,
  "generated": "2026-12-01T09:00:00+00:00",
  "data_end_ts": 1796115600,
- "raw_signal_count": 30,
- "count": 15,
+ "raw_signal_count": 32,
+ "count": 16,
  "signals": [
+  {
+   "id": "cam_rev:usoil:1796116500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "usoil",
+   "symbol": "USOIL",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 94.9437275,
+   "ref_entry": 94.128,
+   "pivot": 94.259775,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796116500,
+   "created_ts": 1796115600,
+   "expiry_ts": 1796123700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:wtiusd:1796116500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "wtiusd",
+   "symbol": "WTIUSD",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 84.9275425,
+   "ref_entry": 84.003,
+   "pivot": 84.138925,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796116500,
+   "created_ts": 1796115600,
+   "expiry_ts": 1796123700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:eurgbp:1796115600",
    "strategy": "cam_rev",
@@ -154,7 +210,7 @@
    "symbol": "XRPUSD",
    "class": "crypto",
    "dir": "bull",
-   "stop": 0.91935429,
+   "stop": 0.91935357,
    "ref_entry": 0.9399,
    "pivot": null,
    "rr": 2.0,
@@ -260,34 +316,6 @@
     "twob_ix:bull"
    ],
    "suppressed": 1
-  },
-  {
-   "id": "cam_rev:wtiusd:1796049900",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "wtiusd",
-   "symbol": "WTIUSD",
-   "class": "comm",
-   "dir": "bear",
-   "stop": 86.7381725,
-   "ref_entry": 84.967,
-   "pivot": 85.498225,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796049900,
-   "created_ts": 1796115600,
-   "expiry_ts": 1796057100,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
   },
   {
    "id": "cam_rev:xagusd:1796049900",
