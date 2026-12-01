@@ -386,17 +386,24 @@ def build_signals(state: dict) -> dict:
     # 2026-08-08 — absorb_btc (delta-absorption, m15 BTC, RR2) traded live on real Binance
     # delta from the near-real-time feed. BTC-only edge (fragile: ETH marginal, XRP/SOL
     # failed) — traded on demo by decision. Fail-open; fresh setups only (absorb_live).
-    try:
-        from absorb_live import build_absorb_rows
-        for row in build_absorb_rows(now_ms):
-            if row["pair"] in cooloff_pairs and row.get("state") == "triggered" and not row.get("held"):
-                continue
-            if 'absorb_btc' in _INTRADAY_TREND_FILTER and row.get("state") == "triggered" and not row.get("held") \
-               and not _intraday_trend_aligned(row["pair"], row.get("dir"), row.get("entry")):
-                continue
-            out.append(row)
-    except Exception as e:
-        print(f"[build_signals_json] absorb_btc emit skipped: {e}", file=sys.stderr)
+    # 2026-12-01 — DEMOTED to observer-only (user). The 4-month demo record showed no edge:
+    # n=90, avgR -0.064, BOTH OOS halves negative [-0.086 / -0.043], -$6.3k, and a 35% stale-
+    # reject rate (entry fires too late to fill). The 11-25 SMA200 trend filter didn't rescue
+    # it. Comes off the cBot feed; the shadow harness keeps observing (absorb_live) so it can
+    # re-earn a live slot on a durable positive turn. Re-enable: ABSORB_LIVE = True.
+    ABSORB_LIVE = False
+    if ABSORB_LIVE:
+        try:
+            from absorb_live import build_absorb_rows
+            for row in build_absorb_rows(now_ms):
+                if row["pair"] in cooloff_pairs and row.get("state") == "triggered" and not row.get("held"):
+                    continue
+                if 'absorb_btc' in _INTRADAY_TREND_FILTER and row.get("state") == "triggered" and not row.get("held") \
+                   and not _intraday_trend_aligned(row["pair"], row.get("dir"), row.get("entry")):
+                    continue
+                out.append(row)
+        except Exception as e:
+            print(f"[build_signals_json] absorb_btc emit skipped: {e}", file=sys.stderr)
 
     # 2026-08-24 — sweepfvg_ix (liquidity-sweep + FVG reversal, m15 indices) PROMOTED at RR2.
     # 2026-09-18 — DEMOTED. The 3-year deep backtest shows sweepfvg_ix is net-negative across
