@@ -1,29 +1,143 @@
 {
  "schema_version": 1,
- "generated": "2026-12-02T07:00:00+00:00",
- "data_end_ts": 1796194800,
- "raw_signal_count": 22,
- "count": 9,
+ "generated": "2026-12-02T08:00:00+00:00",
+ "data_end_ts": 1796198400,
+ "raw_signal_count": 24,
+ "count": 12,
  "signals": [
   {
-   "id": "twob_ix:de40:1796140800",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
+   "id": "cam_rev:audnzd:1796197500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "audnzd",
+   "symbol": "AUDNZD",
+   "class": "minor",
+   "dir": "bull",
+   "stop": 1.21843525,
+   "ref_entry": 1.22054,
+   "pivot": 1.2205225,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796197500,
+   "created_ts": 1796198400,
+   "expiry_ts": 1796204700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:de40:1796197500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
    "pair": "de40",
    "symbol": "DE40",
    "class": "index",
    "dir": "bull",
-   "stop": 25418.72142857,
-   "ref_entry": 25538.9,
+   "stop": 25471.27375,
+   "ref_entry": 25535.4,
+   "pivot": 25527.3875,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796197500,
+   "created_ts": 1796198400,
+   "expiry_ts": 1796204700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "twob_ix:bull"
+   ],
+   "suppressed": 1
+  },
+  {
+   "id": "cam_rev:eursgd:1796197500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "eursgd",
+   "symbol": "EURSGD",
+   "class": "minor",
+   "dir": "bear",
+   "stop": 1.4080439,
+   "ref_entry": 1.40557,
+   "pivot": 1.405999,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796197500,
+   "created_ts": 1796198400,
+   "expiry_ts": 1796204700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 1
+  },
+  {
+   "id": "cam_rev:jp225:1796197500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "jp225",
+   "symbol": "JP225",
+   "class": "index",
+   "dir": "bull",
+   "stop": 60214.0625,
+   "ref_entry": 60727.5,
+   "pivot": 60705.625,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796197500,
+   "created_ts": 1796198400,
+   "expiry_ts": 1796204700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:spx500:1796194800",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "spx500",
+   "symbol": "SPX500",
+   "class": "index",
+   "dir": "bull",
+   "stop": 7373.48642857,
+   "ref_entry": 7376.4,
    "pivot": null,
    "rr": 2.0,
    "r_pct": 1.0,
    "entry_mode": "limit",
    "demo_only": false,
-   "trigger_ts": 1796140800,
-   "created_ts": 1796194800,
-   "expiry_ts": 1796184000,
+   "trigger_ts": 1796194800,
+   "created_ts": 1796198400,
+   "expiry_ts": 1796238000,
    "state": "triggered",
    "cofire": [
     "twob_ix"
@@ -50,7 +164,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796137200,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796180400,
    "state": "triggered",
    "cofire": [
@@ -58,34 +172,6 @@
    ],
    "cofire_dirs": [
     "twob_ix:bull"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:eursgd:1796134500",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "eursgd",
-   "symbol": "EURSGD",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 1.41014625,
-   "ref_entry": 1.40695,
-   "pivot": 1.4072725,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796134500,
-   "created_ts": 1796194800,
-   "expiry_ts": 1796141700,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
    ],
    "suppressed": 0
   },
@@ -106,7 +192,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796132700,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796139900,
    "state": "triggered",
    "cofire": [
@@ -134,7 +220,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796130000,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796137200,
    "state": "triggered",
    "cofire": [
@@ -162,7 +248,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796123700,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796130900,
    "state": "triggered",
    "cofire": [
@@ -190,7 +276,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796119200,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796126400,
    "state": "triggered",
    "cofire": [
@@ -218,7 +304,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796114700,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796121900,
    "state": "triggered",
    "cofire": [
@@ -246,7 +332,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796113800,
-   "created_ts": 1796194800,
+   "created_ts": 1796198400,
    "expiry_ts": 1796121000,
    "state": "triggered",
    "cofire": [
