@@ -85,7 +85,9 @@ DEMOTED_METHODS = {"fib", "wick", "macdp"}  # hard-held from the cBot; divg alre
 # on them (covers the intraday emitters AND the legacy alerts-state path merged into
 # signals.json). xptusd (platinum) 2026-09-08: net -£53.8K / 24 trades / 12% WR. The shadow
 # harness still observes it. Keep in sync with swing_signals.LIVE_BLACKLIST.
-LIVE_BLACKLIST = {"xptusd"}
+# wtiusd (WTI crude) 2026-12-02: net -$12.4K / 19 live trades / 26% WR over 3 months, losing across
+# 4 of 5 strategies. Shadow harness keeps observing it. Keep in sync with swing_signals.LIVE_BLACKLIST.
+LIVE_BLACKLIST = {"xptusd", "wtiusd"}
 
 # Per-pair classification mirrors MKTS[k].t in the dashboard. Extracted
 # from Viking_Invest_Trading_v69.html so the EA's risk sizing matches

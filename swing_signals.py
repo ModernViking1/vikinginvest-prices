@@ -250,7 +250,10 @@ THIN_NEG_HELD = _load_thin_neg_held()
 # attributable strategy 0-8% (twob_cm alone -£44K). Thin/gappy/wide-spread; no strategy
 # respects its structure. The shadow harness still OBSERVES these (evidence continues);
 # only live emission is blocked. Keep in sync with build_signals_json.LIVE_BLACKLIST.
-LIVE_BLACKLIST = {'xptusd'}
+# wtiusd (WTI crude) 2026-12-02: net -$12.4K over 19 live trades at 26% WR in the last 3 months —
+# losing across 4 of 5 strategies (twob_cm, hs, cam_rev, holygrail_cm_m15; only holygrail_cm +$1.4K
+# on n=2). Pair-specific toxicity, not one bad strategy. Shadow harness keeps observing it.
+LIVE_BLACKLIST = {'xptusd', 'wtiusd'}
 
 # STRIP TO SURVIVORS (user 2026-10-21). The swing book's live demo record (swing-executions.json,
 # 533 closed fills) was NET -$342.7K cumulative / -$13.4K last week at -0.38R / 32% WR — the live-vs-
