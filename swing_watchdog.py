@@ -39,6 +39,15 @@ REMIND_EVERY_MIN = 180                    # after that, re-ping this often while
 EQ_STATE = "equity-watchdog-state.json"
 EQUITY_HB_STALE_MIN = 40                 # no bridge heartbeat this long (in equity hours) = bridge/MT5 down
 EQ_OPEN, EQ_CLOSE = 7, 21                # equity session window (UTC) — DE/UK/US cash hours; quiet overnight
+# Placement-stall (heartbeat-BLIND) detector. The heartbeat above proves the ping thread is alive, but
+# it has gone green through several stalls where the cBot's poll/placement loop read a STALE cached feed
+# (jsdelivr) and placed nothing for hours. Catch it from the data: in session, if the feed holds live
+# actionable signals that have been available > STALL_GRACE_MIN yet the cBot has PLACED nothing for
+# STALL_MIN, the placement path is dead regardless of the heartbeat.
+SWING_FEED = "swing-signals.json"
+STALL_STATE = "swing-stall-state.json"
+STALL_MIN = 25            # cBot has placed NOTHING for this long ...
+STALL_GRACE_MIN = 20      # ... while >=1 actionable signal has been live at least this long (unplaced)
 
 
 def _wf_last_run_age_min(wf):
@@ -124,6 +133,46 @@ def _tg(text):
         print("watchdog alert sent")
     except Exception as e:
         print(f"::warning::telegram send failed: {e}")
+
+
+def _placement_stall(nowt):
+    """Heartbeat-blind stall check. Returns (stalled, n_unplaced, last_placed_age_min, sample).
+
+    stalled == the published feed holds >=1 LIVE actionable signal (triggered, not demo_only, not
+    expired) that has been available > STALL_GRACE_MIN and has NO 'placed' execution for its id,
+    AND the cBot has placed nothing for > STALL_MIN. Feed `id` and execution `signal_id` share the
+    exact `strategy:pair:trigger_ts` format, so matching is direct. Fail-open (no false alert on a
+    read error). A signal the cBot correctly skips (dupe/max-concurrent) is a rare, bounded false
+    positive — acceptable against missing a multi-hour silent stall."""
+    try:
+        feed = json.load(open(SWING_FEED)).get("signals", [])
+    except Exception:
+        return False, 0, None, ""
+    try:
+        ex = json.load(open(SWING)).get("executions", [])
+    except Exception:
+        ex = []
+    def et(r):
+        v = r.get("ts") or 0
+        return v / 1000.0 if v > 1e11 else v
+    placed_ids = {r.get("signal_id") for r in ex if r.get("event") == "placed"}
+    placed_ts = [et(r) for r in ex if r.get("event") == "placed" and et(r)]
+    last_placed_age = (nowt - max(placed_ts)) / 60.0 if placed_ts else 1e9
+    unplaced = []
+    for s in feed:
+        if s.get("state") != "triggered" or s.get("demo_only"):
+            continue
+        if (s.get("expiry_ts") or 0) <= nowt:
+            continue
+        trig = s.get("trigger_ts") or 0
+        if trig and (nowt - trig) / 60.0 < STALL_GRACE_MIN:
+            continue                                  # too fresh — give the cBot time to place
+        if s.get("id") in placed_ids:
+            continue                                  # already placed (resting limit) — healthy
+        unplaced.append(s)
+    stalled = bool(unplaced) and last_placed_age > STALL_MIN
+    sample = ", ".join("%s %s" % (s.get("strategy"), str(s.get("pair")).upper()) for s in unplaced[:4])
+    return stalled, len(unplaced), last_placed_age, sample
 
 
 def main():
@@ -253,6 +302,39 @@ def main():
             print(f"equity bridge hb {eq_hb:.0f}m session={eq_in_sess} alerted={eqst.get('alerted')}")
     except Exception as e:
         print(f"equity watchdog skipped: {e}")
+
+    # ── Swing cBot PLACEMENT stall (heartbeat-blind) ───────────────────────────────
+    # Catches the recurring stall where the heartbeat stays green but the poll/placement loop
+    # has stopped placing (stale cached feed / zombied loop). In session only; de-flapped via
+    # _escalate with its own state file so it never conflicts with the heartbeat state machine.
+    try:
+        in_sess = SESS_OPEN <= now.hour < SESS_CLOSE
+        stalled, n_unplaced, last_age, sample = _placement_stall(nowt)
+        age_txt = "never" if (last_age is None or last_age > 1e6) else f"{last_age:.0f} min ago"
+        stall_down = in_sess and stalled
+        stall_recov = not stalled
+        try:
+            sst = json.load(open(STALL_STATE))
+        except Exception:
+            sst = {}
+        sst, m = _escalate(
+            sst, stall_down, stall_recov, nowt,
+            msg_down=(f"🟠 <b>Swing cBot NOT PLACING</b> (heartbeat still green)\n<b>{n_unplaced}</b> live "
+                      f"signal(s) unplaced — last order placed <b>{age_txt}</b>. The poll/placement loop has "
+                      f"stalled (stale feed / zombie) even though the ping is alive. Restart the VikingSwingBridge "
+                      f"instance.\nWaiting: {sample}"),
+            msg_still_fn=lambda mins: (f"🟠 <b>Swing cBot STILL NOT PLACING</b>\n<b>{mins:.0f} min</b> since the "
+                      f"first alert and still no placements. Restart cTrader + the VikingSwingBridge instance."),
+            msg_up=(f"🟢 <b>Swing cBot placing again</b>\nOrders are being placed; the placement stall cleared."))
+        if m:
+            _tg(m)
+        sst["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(STALL_STATE, "w") as fh:
+            json.dump(sst, fh, indent=1)
+        print(f"placement-stall: stalled={stalled} n_unplaced={n_unplaced} last_placed={age_txt} "
+              f"session={in_sess} alerted={sst.get('alerted')}")
+    except Exception as e:
+        print(f"placement-stall check skipped: {e}")
     return 0
 
 
