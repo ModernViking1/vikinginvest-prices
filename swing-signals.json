@@ -2,14 +2,14 @@
  "schema_version": 1,
  "generated": "2026-12-02T11:00:00+00:00",
  "data_end_ts": 1796209200,
- "raw_signal_count": 25,
+ "raw_signal_count": 24,
  "count": 12,
  "signals": [
   {
    "id": "cam_rev:nzdusd:1796206500",
    "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
+   "regime": "strong",
+   "risk_mult": 1.5,
    "pair": "nzdusd",
    "symbol": "NZDUSD",
    "class": "major",
@@ -26,14 +26,12 @@
    "expiry_ts": 1796213700,
    "state": "triggered",
    "cofire": [
-    "cam_rev",
-    "fibgz_t"
+    "cam_rev"
    ],
    "cofire_dirs": [
-    "cam_rev:bear",
-    "fibgz_t:bear"
+    "cam_rev:bear"
    ],
-   "suppressed": 1
+   "suppressed": 0
   },
   {
    "id": "cam_rev:spx500:1796199300",
