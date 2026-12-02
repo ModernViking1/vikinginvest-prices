@@ -2,9 +2,39 @@
  "schema_version": 1,
  "generated": "2026-12-02T12:00:00+00:00",
  "data_end_ts": 1796212800,
- "raw_signal_count": 25,
+ "raw_signal_count": 26,
  "count": 11,
  "signals": [
+  {
+   "id": "cam_rev:nas100:1796214600",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "nas100",
+   "symbol": "NAS100",
+   "class": "index",
+   "dir": "bull",
+   "stop": 27167.49375,
+   "ref_entry": 27362.8,
+   "pivot": 27342.1875,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796214600,
+   "created_ts": 1796212800,
+   "expiry_ts": 1796221800,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "twob_ix:bull"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:nzdusd:1796206500",
    "strategy": "cam_rev",
@@ -92,34 +122,6 @@
     "twob_ix:bull"
    ],
    "suppressed": 1
-  },
-  {
-   "id": "twob_ix:nas100:1796198400",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "nas100",
-   "symbol": "NAS100",
-   "class": "index",
-   "dir": "bull",
-   "stop": 27190.34357143,
-   "ref_entry": 27242.2,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796198400,
-   "created_ts": 1796212800,
-   "expiry_ts": 1796241600,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bull"
-   ],
-   "suppressed": 0
   },
   {
    "id": "cam_rev:audnzd:1796197500",
