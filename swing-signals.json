@@ -2,9 +2,39 @@
  "schema_version": 1,
  "generated": "2026-12-02T10:00:00+00:00",
  "data_end_ts": 1796205600,
- "raw_signal_count": 26,
+ "raw_signal_count": 27,
  "count": 12,
  "signals": [
+  {
+   "id": "cam_rev:nzdusd:1796206500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "nzdusd",
+   "symbol": "NZDUSD",
+   "class": "major",
+   "dir": "bear",
+   "stop": 0.5437842,
+   "ref_entry": 0.54276,
+   "pivot": 0.542792,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796206500,
+   "created_ts": 1796205600,
+   "expiry_ts": 1796213700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "fibgz_t"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "fibgz_t:bear"
+   ],
+   "suppressed": 2
+  },
   {
    "id": "cam_rev:spx500:1796199300",
    "strategy": "cam_rev",
@@ -316,36 +346,6 @@
     "cam_rev:bear"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "cam_rev:nzdusd:1796119200",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "nzdusd",
-   "symbol": "NZDUSD",
-   "class": "major",
-   "dir": "bear",
-   "stop": 0.54617443,
-   "ref_entry": 0.54426,
-   "pivot": 0.54445925,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796119200,
-   "created_ts": 1796205600,
-   "expiry_ts": 1796126400,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev",
-    "fibgz_t"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear",
-    "fibgz_t:bear"
-   ],
-   "suppressed": 1
   }
  ]
 }
