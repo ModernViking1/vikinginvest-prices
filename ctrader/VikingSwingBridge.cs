@@ -34,7 +34,13 @@ namespace cAlgo.Robots
     [Robot(AccessRights = AccessRights.FullAccess, AddIndicators = false)]
     public class VikingSwingBridge : Robot
     {
-        [Parameter("Swing signals URL", DefaultValue = "https://cdn.jsdelivr.net/gh/ModernViking1/vikinginvest-prices@main/swing-signals.json", Group = "Feed")]
+        // 2026-12-02 — default moved from jsdelivr to raw.githubusercontent. jsdelivr IGNORES the
+        // query string on /gh/ paths, so CacheBust()'s ?t= was a no-op against its edge cache: when
+        // its purge got rate-limited the cBot read a feed frozen for ~1.5h (heartbeat green, zero
+        // placements) and a restart couldn't clear it (staleness is server-side). raw.githubusercontent
+        // is commit-invalidated (short, self-refreshing cache, no purge dependency), so the feed stays
+        // current. Overridable per-instance via this parameter.
+        [Parameter("Swing signals URL", DefaultValue = "https://raw.githubusercontent.com/ModernViking1/vikinginvest-prices/main/swing-signals.json", Group = "Feed")]
         public string SignalsUrl { get; set; }
 
         [Parameter("Poll seconds", DefaultValue = 180, MinValue = 15, MaxValue = 600, Group = "Feed")]
