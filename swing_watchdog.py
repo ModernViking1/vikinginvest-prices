@@ -303,36 +303,46 @@ def main():
     except Exception as e:
         print(f"equity watchdog skipped: {e}")
 
-    # ── Swing cBot PLACEMENT stall (heartbeat-blind) ───────────────────────────────
-    # Catches the recurring stall where the heartbeat stays green but the poll/placement loop
-    # has stopped placing (stale cached feed / zombied loop). In session only; de-flapped via
-    # _escalate with its own state file so it never conflicts with the heartbeat state machine.
+    # ── Swing cBot PLACEMENT stall (heartbeat-blind) — ALERTING DISABLED 2026-12-02 ──
+    # The CI-side heuristic false-fired: it inferred a stall from "live unplaced signals + no
+    # placement in STALL_MIN", but unplaced signals almost always exist (open positions, dedup
+    # skips the cBot makes silently, dead/expired limits) and a healthy cBot routinely has 25-40m
+    # placement gaps — so it alerted during normal operation (the 2026-12-02 12:36 false "STILL
+    # NOT PLACING" while NZDUSD had just filled). A skip emits no event, and cam_rev trigger_ts is
+    # always old vs publish time, so it can't be tuned reliably from the data alone. Superseded by
+    # the cBot-reported feed-freshness check (the recompile adds the feed it last read to its
+    # heartbeat; the watchdog alerts when that lags GitHub — unambiguous, no skip false positives).
+    # Kept as a SILENT diagnostic (logged, never sent) until that lands.
+    STALL_ALERT_ENABLED = False
     try:
         in_sess = SESS_OPEN <= now.hour < SESS_CLOSE
         stalled, n_unplaced, last_age, sample = _placement_stall(nowt)
         age_txt = "never" if (last_age is None or last_age > 1e6) else f"{last_age:.0f} min ago"
-        stall_down = in_sess and stalled
-        stall_recov = not stalled
-        try:
-            sst = json.load(open(STALL_STATE))
-        except Exception:
-            sst = {}
-        sst, m = _escalate(
-            sst, stall_down, stall_recov, nowt,
-            msg_down=(f"🟠 <b>Swing cBot NOT PLACING</b> (heartbeat still green)\n<b>{n_unplaced}</b> live "
-                      f"signal(s) unplaced — last order placed <b>{age_txt}</b>. The poll/placement loop has "
-                      f"stalled (stale feed / zombie) even though the ping is alive. Restart the VikingSwingBridge "
-                      f"instance.\nWaiting: {sample}"),
-            msg_still_fn=lambda mins: (f"🟠 <b>Swing cBot STILL NOT PLACING</b>\n<b>{mins:.0f} min</b> since the "
-                      f"first alert and still no placements. Restart cTrader + the VikingSwingBridge instance."),
-            msg_up=(f"🟢 <b>Swing cBot placing again</b>\nOrders are being placed; the placement stall cleared."))
-        if m:
-            _tg(m)
-        sst["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-        with open(STALL_STATE, "w") as fh:
-            json.dump(sst, fh, indent=1)
-        print(f"placement-stall: stalled={stalled} n_unplaced={n_unplaced} last_placed={age_txt} "
-              f"session={in_sess} alerted={sst.get('alerted')}")
+        if STALL_ALERT_ENABLED:
+            try:
+                sst = json.load(open(STALL_STATE))
+            except Exception:
+                sst = {}
+            sst, m = _escalate(
+                sst, in_sess and stalled, not stalled, nowt,
+                msg_down=(f"🟠 <b>Swing cBot NOT PLACING</b> (heartbeat still green)\n<b>{n_unplaced}</b> live "
+                          f"signal(s) unplaced — last order placed <b>{age_txt}</b>. Restart the VikingSwingBridge "
+                          f"instance.\nWaiting: {sample}"),
+                msg_still_fn=lambda mins: (f"🟠 <b>Swing cBot STILL NOT PLACING</b>\n<b>{mins:.0f} min</b> and still "
+                          f"no placements. Restart cTrader + the VikingSwingBridge instance."),
+                msg_up=(f"🟢 <b>Swing cBot placing again</b>\nThe placement stall cleared."))
+            if m:
+                _tg(m)
+            sst["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            with open(STALL_STATE, "w") as fh:
+                json.dump(sst, fh, indent=1)
+        else:
+            # Disabled: clear any lingering alert state so it doesn't re-fire if re-enabled, and log only.
+            with open(STALL_STATE, "w") as fh:
+                json.dump({"alerted": False, "disabled": True,
+                           "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, fh, indent=1)
+        print(f"placement-stall (alert={'on' if STALL_ALERT_ENABLED else 'OFF'}): stalled={stalled} "
+              f"n_unplaced={n_unplaced} last_placed={age_txt} session={in_sess}")
     except Exception as e:
         print(f"placement-stall check skipped: {e}")
     return 0
