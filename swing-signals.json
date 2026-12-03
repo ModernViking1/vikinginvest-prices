@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated": "2026-12-03T14:00:00+00:00",
- "data_end_ts": 1796306400,
- "raw_signal_count": 40,
- "count": 10,
+ "generated": "2026-12-03T15:00:00+00:00",
+ "data_end_ts": 1796310000,
+ "raw_signal_count": 47,
+ "count": 11,
  "signals": [
   {
    "id": "cam_rev:euraud:1796308200",
@@ -22,7 +22,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796308200,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796315400,
    "state": "triggered",
    "cofire": [
@@ -30,6 +30,62 @@
    ],
    "cofire_dirs": [
     "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:dj30:1796306400",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "dj30",
+   "symbol": "DJ30",
+   "class": "index",
+   "dir": "bull",
+   "stop": 50678.09642857,
+   "ref_entry": 50862.9,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796306400,
+   "created_ts": 1796310000,
+   "expiry_ts": 1796349600,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:spx500:1796306400",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "spx500",
+   "symbol": "SPX500",
+   "class": "index",
+   "dir": "bull",
+   "stop": 7311.49714286,
+   "ref_entry": 7351.2,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796306400,
+   "created_ts": 1796310000,
+   "expiry_ts": 1796349600,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bull"
    ],
    "suppressed": 0
   },
@@ -50,16 +106,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796303700,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796310900,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "twob_ix"
    ],
    "cofire_dirs": [
-    "cam_rev:bull"
+    "cam_rev:bull",
+    "twob_ix:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "gbreak:xauusd:1796302800:t1",
@@ -78,7 +136,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796302800,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796346000,
    "state": "triggered",
    "cofire": [
@@ -108,7 +166,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796302800,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796346000,
    "state": "triggered",
    "cofire": [
@@ -138,7 +196,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796302800,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796346000,
    "state": "triggered",
    "cofire": [
@@ -168,7 +226,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796297400,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796304600,
    "state": "triggered",
    "cofire": [
@@ -196,7 +254,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796292900,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796300100,
    "state": "triggered",
    "cofire": [
@@ -207,7 +265,7 @@
     "cam_rev:bull",
     "twob_ix:bull"
    ],
-   "suppressed": 1
+   "suppressed": 2
   },
   {
    "id": "cam_rev:usdchf:1796292900",
@@ -226,7 +284,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796292900,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796300100,
    "state": "triggered",
    "cofire": [
@@ -256,44 +314,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796256000,
-   "created_ts": 1796306400,
+   "created_ts": 1796310000,
    "expiry_ts": 1796299200,
    "state": "triggered",
    "cofire": [
-    "engulf_manip"
+    "engulf_manip",
+    "mmove"
    ],
    "cofire_dirs": [
-    "engulf_manip:bear"
+    "engulf_manip:bear",
+    "mmove:bear"
    ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:eurnok:1796222700",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "eurnok",
-   "symbol": "EURNOK",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 10.71242313,
-   "ref_entry": 10.68272,
-   "pivot": 10.68678625,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796222700,
-   "created_ts": 1796306400,
-   "expiry_ts": 1796229900,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
+   "suppressed": 1
   }
  ]
 }
