@@ -2,9 +2,67 @@
  "schema_version": 1,
  "generated": "2026-12-03T10:00:00+00:00",
  "data_end_ts": 1796292000,
- "raw_signal_count": 40,
- "count": 8,
+ "raw_signal_count": 42,
+ "count": 9,
  "signals": [
+  {
+   "id": "cam_rev:jp225:1796292900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "jp225",
+   "symbol": "JP225",
+   "class": "index",
+   "dir": "bull",
+   "stop": 60415.55625,
+   "ref_entry": 60998.1,
+   "pivot": 60779.3125,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796292900,
+   "created_ts": 1796292000,
+   "expiry_ts": 1796300100,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "twob_ix:bull"
+   ],
+   "suppressed": 1
+  },
+  {
+   "id": "cam_rev:usdchf:1796292900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "usdchf",
+   "symbol": "USDCHF",
+   "class": "major",
+   "dir": "bull",
+   "stop": 0.84549962,
+   "ref_entry": 0.84898,
+   "pivot": 0.84751125,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796292900,
+   "created_ts": 1796292000,
+   "expiry_ts": 1796300100,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:audusd:1796292000",
    "strategy": "cam_rev",
@@ -88,34 +146,6 @@
     "cam_rev:bear"
    ],
    "suppressed": 1
-  },
-  {
-   "id": "twob_ix:jp225:1796259600",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "jp225",
-   "symbol": "JP225",
-   "class": "index",
-   "dir": "bull",
-   "stop": 60561.96428571,
-   "ref_entry": 60895.0,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796259600,
-   "created_ts": 1796292000,
-   "expiry_ts": 1796302800,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bull"
-   ],
-   "suppressed": 0
   },
   {
    "id": "twob_ix:nas100:1796259600",
