@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated": "2026-12-03T11:00:00+00:00",
- "data_end_ts": 1796295600,
- "raw_signal_count": 43,
- "count": 10,
+ "generated": "2026-12-03T12:00:00+00:00",
+ "data_end_ts": 1796299200,
+ "raw_signal_count": 46,
+ "count": 9,
  "signals": [
   {
    "id": "cam_rev:usdsgd:1796297400",
@@ -22,7 +22,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796297400,
-   "created_ts": 1796295600,
+   "created_ts": 1796299200,
    "expiry_ts": 1796304600,
    "state": "triggered",
    "cofire": [
@@ -30,6 +30,124 @@
    ],
    "cofire_dirs": [
     "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "gbreak:xauusd:1796295600:t1",
+   "strategy": "gbreak",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 3677.19035714,
+   "ref_entry": 3735.53,
+   "pivot": null,
+   "rr": 1.0,
+   "r_pct": 0.333333,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796295600,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796338800,
+   "state": "triggered",
+   "cofire": [
+    "gbreak"
+   ],
+   "cofire_dirs": [
+    "gbreak:bull"
+   ],
+   "suppressed": 1,
+   "scaled_leg": 1,
+   "scaled_legs": 3
+  },
+  {
+   "id": "gbreak:xauusd:1796295600:t2",
+   "strategy": "gbreak",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 3677.19035714,
+   "ref_entry": 3735.53,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 0.333333,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796295600,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796338800,
+   "state": "triggered",
+   "cofire": [
+    "gbreak"
+   ],
+   "cofire_dirs": [
+    "gbreak:bull"
+   ],
+   "suppressed": 1,
+   "scaled_leg": 2,
+   "scaled_legs": 3
+  },
+  {
+   "id": "gbreak:xauusd:1796295600:t3",
+   "strategy": "gbreak",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 3677.19035714,
+   "ref_entry": 3735.53,
+   "pivot": null,
+   "rr": 3.0,
+   "r_pct": 0.333333,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796295600,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796338800,
+   "state": "triggered",
+   "cofire": [
+    "gbreak"
+   ],
+   "cofire_dirs": [
+    "gbreak:bull"
+   ],
+   "suppressed": 1,
+   "scaled_leg": 3,
+   "scaled_legs": 3
+  },
+  {
+   "id": "twob_ix:nas100:1796295600",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "nas100",
+   "symbol": "NAS100",
+   "class": "index",
+   "dir": "bull",
+   "stop": 27121.61857143,
+   "ref_entry": 27206.8,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796295600,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796338800,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bull"
    ],
    "suppressed": 0
   },
@@ -50,7 +168,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796292900,
-   "created_ts": 1796295600,
+   "created_ts": 1796299200,
    "expiry_ts": 1796300100,
    "state": "triggered",
    "cofire": [
@@ -80,162 +198,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796292900,
-   "created_ts": 1796295600,
+   "created_ts": 1796299200,
    "expiry_ts": 1796300100,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "fibgz_t"
    ],
    "cofire_dirs": [
-    "cam_rev:bull"
+    "cam_rev:bull",
+    "fibgz_t:bull"
    ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:audusd:1796292000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "audusd",
-   "symbol": "AUDUSD",
-   "class": "major",
-   "dir": "bull",
-   "stop": 0.66161322,
-   "ref_entry": 0.66308,
-   "pivot": 0.66294725,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796292000,
-   "created_ts": 1796295600,
-   "expiry_ts": 1796299200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bull"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:gbpnzd:1796292000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "gbpnzd",
-   "symbol": "GBPNZD",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 2.40187425,
-   "ref_entry": 2.39852,
-   "pivot": 2.3992425,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796292000,
-   "created_ts": 1796295600,
-   "expiry_ts": 1796299200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "gbreak:xauusd:1796292000:t1",
-   "strategy": "gbreak",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "xauusd",
-   "symbol": "XAUUSD",
-   "class": "comm",
-   "dir": "bull",
-   "stop": 3668.93321429,
-   "ref_entry": 3699.02,
-   "pivot": null,
-   "rr": 1.0,
-   "r_pct": 0.333333,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796292000,
-   "created_ts": 1796295600,
-   "expiry_ts": 1796335200,
-   "state": "triggered",
-   "cofire": [
-    "gbreak"
-   ],
-   "cofire_dirs": [
-    "gbreak:bull"
-   ],
-   "suppressed": 0,
-   "scaled_leg": 1,
-   "scaled_legs": 3
-  },
-  {
-   "id": "gbreak:xauusd:1796292000:t2",
-   "strategy": "gbreak",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "xauusd",
-   "symbol": "XAUUSD",
-   "class": "comm",
-   "dir": "bull",
-   "stop": 3668.93321429,
-   "ref_entry": 3699.02,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 0.333333,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796292000,
-   "created_ts": 1796295600,
-   "expiry_ts": 1796335200,
-   "state": "triggered",
-   "cofire": [
-    "gbreak"
-   ],
-   "cofire_dirs": [
-    "gbreak:bull"
-   ],
-   "suppressed": 0,
-   "scaled_leg": 2,
-   "scaled_legs": 3
-  },
-  {
-   "id": "gbreak:xauusd:1796292000:t3",
-   "strategy": "gbreak",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "xauusd",
-   "symbol": "XAUUSD",
-   "class": "comm",
-   "dir": "bull",
-   "stop": 3668.93321429,
-   "ref_entry": 3699.02,
-   "pivot": null,
-   "rr": 3.0,
-   "r_pct": 0.333333,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796292000,
-   "created_ts": 1796295600,
-   "expiry_ts": 1796335200,
-   "state": "triggered",
-   "cofire": [
-    "gbreak"
-   ],
-   "cofire_dirs": [
-    "gbreak:bull"
-   ],
-   "suppressed": 0,
-   "scaled_leg": 3,
-   "scaled_legs": 3
+   "suppressed": 1
   },
   {
    "id": "cam_rev:eurnok:1796283000",
@@ -254,7 +228,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796283000,
-   "created_ts": 1796295600,
+   "created_ts": 1796299200,
    "expiry_ts": 1796290200,
    "state": "triggered",
    "cofire": [
@@ -282,16 +256,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796256000,
-   "created_ts": 1796295600,
+   "created_ts": 1796299200,
    "expiry_ts": 1796299200,
    "state": "triggered",
    "cofire": [
-    "engulf_manip"
+    "engulf_manip",
+    "mmove"
    ],
    "cofire_dirs": [
-    "engulf_manip:bear"
+    "engulf_manip:bear",
+    "mmove:bear"
    ],
-   "suppressed": 0
+   "suppressed": 1
   }
  ]
 }
