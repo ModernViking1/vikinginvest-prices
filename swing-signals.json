@@ -3,8 +3,36 @@
  "generated": "2026-12-03T12:00:00+00:00",
  "data_end_ts": 1796299200,
  "raw_signal_count": 45,
- "count": 8,
+ "count": 9,
  "signals": [
+  {
+   "id": "cam_rev:usdsgd:1796297400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "usdsgd",
+   "symbol": "USDSGD",
+   "class": "minor",
+   "dir": "bull",
+   "stop": 1.2925906,
+   "ref_entry": 1.29362,
+   "pivot": 1.293486,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796297400,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796304600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "gbreak:xauusd:1796295600:t1",
    "strategy": "gbreak",
@@ -184,34 +212,6 @@
    "suppressed": 1
   },
   {
-   "id": "cam_rev:eurnok:1796283000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "eurnok",
-   "symbol": "EURNOK",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 10.6834227,
-   "ref_entry": 10.66122,
-   "pivot": 10.662647,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796283000,
-   "created_ts": 1796299200,
-   "expiry_ts": 1796290200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 1
-  },
-  {
    "id": "engulf_manip:taousd:1796256000",
    "strategy": "engulf_manip",
    "regime": null,
@@ -240,6 +240,34 @@
     "mmove:bear"
    ],
    "suppressed": 1
+  },
+  {
+   "id": "cam_rev:eurnok:1796222700",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "eurnok",
+   "symbol": "EURNOK",
+   "class": "minor",
+   "dir": "bear",
+   "stop": 10.71242313,
+   "ref_entry": 10.68272,
+   "pivot": 10.68678625,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796222700,
+   "created_ts": 1796299200,
+   "expiry_ts": 1796229900,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
   }
  ]
 }
