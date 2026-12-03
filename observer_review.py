@@ -22,6 +22,19 @@ import datetime
 import urllib.request
 import urllib.parse
 from backtest_rsi_per_class import _bars_norm
+try:
+    from zoneinfo import ZoneInfo
+    _ET = ZoneInfo('America/New_York')
+except Exception:
+    _ET = None
+# Per-live-strategy SESSION-EDGE check (2026-12-03): surface a live strategy ONLY when it has a
+# genuine both-OOS-positive edge during US cash hours (09:30-16:00 ET) vs outside — the bar a
+# session-aware rule (skip/size) must clear. Added after a 2026-12-02 study found the aggregate
+# US-open edge is real but evaporates on the live strategies (twob_ix +0.012R, fails both-OOS), so
+# we watch for one to develop a real session edge on validated data instead of hardcoding one now.
+_SESS_OPEN_MIN, _SESS_CLOSE_MIN = 570, 960   # 09:30-16:00 ET in minutes-of-day
+SESS_EDGE_MIN_N = 40        # need this many in-session forward trades to judge
+SESS_EDGE_MIN_EDGE = 0.03   # in-session avgR must beat outside by >= this to flag
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(_HERE, 'swing-shadow-log.json')
@@ -442,6 +455,60 @@ def fmt_pipeline(health, ok):
     return "\n".join(lines)
 
 
+def session_edge_live():
+    """For each LIVE strategy, US-cash (09:30-16:00 ET) vs outside forward expectancy + both-OOS
+    halves of the in-session leg. Flags a strategy only when it clears the bar for a session rule:
+    n>=SESS_EDGE_MIN_N in-session, BOTH OOS halves positive, and edge (in-out) >= SESS_EDGE_MIN_EDGE.
+    Genuine-forward only (entry after each strategy's tracking start). [] if tz data unavailable."""
+    if _ET is None:
+        return []
+    try:
+        log = json.load(open(LOG))
+    except Exception:
+        return []
+    base = log.get('baseline_data_end') or 0
+    track = log.get('tracking', {})
+    def etmin(ts):
+        dt = datetime.datetime.fromtimestamp(ts, _ET)
+        return dt.hour * 60 + dt.minute
+    ins, out = {}, {}
+    for s in log.get('signals', {}).values():
+        st = s.get('strategy')
+        if st not in LIVE or s.get('status') != 'resolved' or 'r' not in s or not s.get('entry_ts'):
+            continue
+        if s.get('entry_ts', 0) <= track.get(st, base):
+            continue
+        m = etmin(s['entry_ts'])
+        (ins if _SESS_OPEN_MIN <= m < _SESS_CLOSE_MIN else out).setdefault(st, []).append((s['entry_ts'], s['r']))
+    rows = []
+    for st in sorted(set(list(ins) + list(out))):
+        irows = sorted(ins.get(st, [])); orows = out.get(st, [])
+        ni, no = len(irows), len(orows)
+        ai = sum(r for _, r in irows) / ni if ni else 0.0
+        ao = sum(r for _, r in orows) / no if no else 0.0
+        mh = ni // 2
+        eh = sum(r for _, r in irows[:mh]) / mh if mh else 0.0
+        es = sum(r for _, r in irows[mh:]) / (ni - mh) if (ni - mh) else 0.0
+        edge = ai - ao
+        # Require a real out-of-session sample too, else a US-hours-only strategy (e.g. the MT5
+        # equity book) flags trivially with out n=0 — there's no session comparison to make.
+        flag = ni >= SESS_EDGE_MIN_N and no >= 20 and eh > 0 and es > 0 and edge >= SESS_EDGE_MIN_EDGE
+        rows.append({'st': st, 'ni': ni, 'ai': ai, 'eh': eh, 'es': es, 'no': no, 'ao': ao,
+                     'edge': edge, 'flag': flag})
+    return rows
+
+
+def fmt_session_edge(rows):
+    if not rows:
+        return "SESSION-EDGE (US cash 09:30-16:00 ET): tz data unavailable or no live forward data."
+    out = ["SESSION-EDGE per live strategy (US cash 09:30-16:00 ET vs outside, genuine forward):",
+           f"  {'strategy':<14}{'in n':>5}{'in exp':>9}  {'OOS halves':<18}{'out exp':>9}{'edge':>9}  flag"]
+    for r in sorted(rows, key=lambda r: -r['edge']):
+        out.append(f"  {r['st']:<14}{r['ni']:>5}{r['ai']:>+8.3f}R  [{r['eh']:>+6.3f}/{r['es']:>+6.3f}]  "
+                   f"{r['ao']:>+8.3f}R{r['edge']:>+8.3f}R  {'✅ SESSION-EDGE' if r['flag'] else ''}")
+    return "\n".join(out)
+
+
 def telegram_digest(rows, gaps):
     promote = [r for r in rows if r['verdict'] == 'PROMOTE' and not r['live']]
     drop = [r for r in rows if r['verdict'] == 'DROP']
@@ -480,6 +547,17 @@ def telegram_digest(rows, gaps):
         for r in reobs[:8]:
             lead = " ← LEAD" if r['st'] == 'cam_rev' else ""
             lines.append(f"  • {r['st']}  n_f={r['nf']}  {r['exp']:+.3f}R → {r['expf']:+.3f}R{lead}")
+    sess = session_edge_live()
+    sflag = [s for s in sess if s['flag']]
+    if sflag:
+        lines.append("\n\U0001F551 <b>Session edge</b> (live strategy with a both-OOS-positive US-cash 09:30-16:00 ET edge — candidate for a session-aware rule):")
+        for s in sflag:
+            lines.append(f"  • {s['st']}  in-session {s['ai']:+.3f}R (n={s['ni']}, OOS [{s['eh']:+.3f}/{s['es']:+.3f}]) "
+                         f"vs out {s['ao']:+.3f}R → edge {s['edge']:+.3f}R")
+    elif sess:
+        best = max(sess, key=lambda s: s['edge'])
+        lines.append(f"\n\U0001F551 <b>Session edge</b>: none of the {len(sess)} live strategies clears the US-cash both-OOS bar yet "
+                     f"(best: {best['st']} {best['edge']:+.3f}R, n={best['ni']}).")
     if not promote and not drop:
         lines.append("\nNo promotions or drops this week — all observers still accruing.")
     lines.append(f"\n{len(watch)} observer(s) on watch. Full table in the job log.")
@@ -533,6 +611,8 @@ def main():
              and r['verdict'] in ('DROP', 'WATCH')]
     print("\nFILTERED re-observation candidates (raw DROP/WATCH -> filtered PROMOTE):",
           ', '.join(reobs) or 'none', "| LEAD: cam_rev" if 'cam_rev' in reobs else "")
+    print("\n" + "=" * 84)
+    print(fmt_session_edge(session_edge_live()))
     gaps = gap_rows(rows, live_records())
     print("\n" + "=" * 84)
     print(fmt_gap_table(gaps))
