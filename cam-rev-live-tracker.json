@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T18:11:11Z",
+ "updated": "2026-12-07T00:35:47Z",
  "strategy": "cam_rev",
  "backtest_benchmark": {
   "exp_r": 0.525,
@@ -7,22 +7,22 @@
   "note": "3-yr FX/index/comm gated, frictionless"
  },
  "overall_live": {
-  "n": 96,
-  "wr": 41.7,
-  "avg_r": -0.237,
-  "total_r": -22.77,
-  "avg_win": 0.937,
+  "n": 97,
+  "wr": 42.3,
+  "avg_r": -0.229,
+  "total_r": -22.21,
+  "avg_win": 0.928,
   "avg_loss": -1.076,
   "slip_beyond_1R": 54,
   "avg_slip_excess": -0.116,
   "worst_r": -2
  },
  "overall_raw_incl_artifacts": {
-  "n": 107,
-  "wr": 43.0,
-  "avg_r": -0.213,
-  "total_r": -22.82,
-  "avg_win": 0.885,
+  "n": 108,
+  "wr": 43.5,
+  "avg_r": -0.206,
+  "total_r": -22.27,
+  "avg_win": 0.878,
   "avg_loss": -1.042,
   "slip_beyond_1R": 56,
   "avg_slip_excess": -0.123,
@@ -96,16 +96,16 @@
   ]
  },
  "gap_vs_backtest": {
-  "exp_r": -0.762,
-  "wr_pct": -34.6
+  "exp_r": -0.754,
+  "wr_pct": -34.0
  },
  "by_account_mode": {
   "demo": {
-   "n": 96,
-   "wr": 41.7,
-   "avg_r": -0.237,
-   "total_r": -22.77,
-   "avg_win": 0.937,
+   "n": 97,
+   "wr": 42.3,
+   "avg_r": -0.229,
+   "total_r": -22.21,
+   "avg_win": 0.928,
    "avg_loss": -1.076,
    "slip_beyond_1R": 54,
    "avg_slip_excess": -0.116,
@@ -114,11 +114,11 @@
  },
  "by_class": {
   "comm": {
-   "n": 12,
-   "wr": 58.3,
-   "avg_r": 0.152,
-   "total_r": 1.82,
-   "avg_win": 0.996,
+   "n": 13,
+   "wr": 61.5,
+   "avg_r": 0.183,
+   "total_r": 2.38,
+   "avg_win": 0.942,
    "avg_loss": -1.03,
    "slip_beyond_1R": 5,
    "avg_slip_excess": -0.03,
@@ -186,19 +186,19 @@
    "gap_wr": -33.0
   },
   "strong": {
-   "n": 3,
-   "wr": 33.3,
-   "avg_r": -0.514,
-   "total_r": -1.54,
-   "avg_win": 1.017,
+   "n": 4,
+   "wr": 50.0,
+   "avg_r": -0.246,
+   "total_r": -0.98,
+   "avg_win": 0.788,
    "avg_loss": -1.279,
    "slip_beyond_1R": 2,
    "avg_slip_excess": -0.279,
    "worst_r": -1.551,
    "bt_exp": 0.682,
    "bt_wr": 84.0,
-   "gap_exp": -1.196,
-   "gap_wr": -50.7
+   "gap_exp": -0.928,
+   "gap_wr": -34.0
   },
   "untagged": {
    "n": 10,
@@ -224,15 +224,15 @@
  },
  "by_pair": {
   "xagusd": {
-   "n": 2,
+   "n": 3,
    "wr": 100.0,
-   "avg_r": 0.994,
-   "total_r": 1.99,
-   "avg_win": 0.994,
+   "avg_r": 0.848,
+   "total_r": 2.55,
+   "avg_win": 0.848,
    "avg_loss": 0.0,
    "slip_beyond_1R": 0,
    "avg_slip_excess": 0.0,
-   "worst_r": 0.99
+   "worst_r": 0.558
   },
   "xauusd": {
    "n": 2,
@@ -600,14 +600,6 @@
  },
  "recent": [
   {
-   "when": "2026-11-27 15:35",
-   "pair": "nzdusd",
-   "class": "major",
-   "mode": "demo",
-   "r": 0.972,
-   "reason": "target-hit"
-  },
-  {
    "when": "2026-11-27 17:36",
    "pair": "usdcad",
    "class": "major",
@@ -798,6 +790,14 @@
    "mode": "demo",
    "r": 0.985,
    "reason": "target-hit"
+  },
+  {
+   "when": "2026-12-06 23:02",
+   "pair": "xagusd",
+   "class": "comm",
+   "mode": "demo",
+   "r": 0.558,
+   "reason": "cam-time-exit"
   }
  ]
 }
