@@ -2,36 +2,38 @@
  "schema_version": 1,
  "generated": "2026-12-08T19:00:00+00:00",
  "data_end_ts": 1796756400,
- "raw_signal_count": 21,
+ "raw_signal_count": 22,
  "count": 12,
  "signals": [
   {
-   "id": "twob_ix:ftse100:1796749200",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
+   "id": "cam_rev:ftse100:1796756400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
    "pair": "ftse100",
    "symbol": "FTSE100",
    "class": "index",
    "dir": "bull",
-   "stop": 10928.47857143,
-   "ref_entry": 10955.5,
-   "pivot": null,
-   "rr": 2.0,
+   "stop": 10958.566,
+   "ref_entry": 10987.0,
+   "pivot": 10984.46,
+   "rr": 1.0,
    "r_pct": 1.0,
    "entry_mode": "limit",
    "demo_only": false,
-   "trigger_ts": 1796749200,
+   "trigger_ts": 1796756400,
    "created_ts": 1796756400,
-   "expiry_ts": 1796792400,
+   "expiry_ts": 1796763600,
    "state": "triggered",
    "cofire": [
+    "cam_rev",
     "twob_ix"
    ],
    "cofire_dirs": [
+    "cam_rev:bull",
     "twob_ix:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "engulf_manip:suiusd:1796742000",
