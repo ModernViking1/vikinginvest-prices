@@ -2,8 +2,8 @@
  "schema_version": 1,
  "generated": "2026-12-08T10:00:00+00:00",
  "data_end_ts": 1796724000,
- "raw_signal_count": 12,
- "count": 4,
+ "raw_signal_count": 13,
+ "count": 5,
  "signals": [
   {
    "id": "cam_rev:solusd:1796724000",
@@ -21,6 +21,34 @@
    "r_pct": 1.0,
    "entry_mode": "limit",
    "demo_only": true,
+   "trigger_ts": 1796724000,
+   "created_ts": 1796724000,
+   "expiry_ts": 1796731200,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:spx500:1796724000",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "spx500",
+   "symbol": "SPX500",
+   "class": "index",
+   "dir": "bear",
+   "stop": 7293.407,
+   "ref_entry": 7252.2,
+   "pivot": 7257.47,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
    "trigger_ts": 1796724000,
    "created_ts": 1796724000,
    "expiry_ts": 1796731200,
