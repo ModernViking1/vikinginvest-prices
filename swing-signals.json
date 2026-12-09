@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T10:00:00+00:00",
- "data_end_ts": 1796810400,
- "raw_signal_count": 18,
- "count": 13,
+ "generated": "2026-12-09T11:00:00+00:00",
+ "data_end_ts": 1796814000,
+ "raw_signal_count": 17,
+ "count": 12,
  "signals": [
   {
    "id": "cam_rev:usdchf:1796809500",
@@ -22,7 +22,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796809500,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796816700,
    "state": "triggered",
    "cofire": [
@@ -50,7 +50,7 @@
    "entry_mode": "limit",
    "demo_only": true,
    "trigger_ts": 1796808600,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796815800,
    "state": "triggered",
    "cofire": [
@@ -78,7 +78,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796803200,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796810400,
    "state": "triggered",
    "cofire": [
@@ -106,7 +106,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796800500,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796807700,
    "state": "triggered",
    "cofire": [
@@ -134,7 +134,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796800500,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796807700,
    "state": "triggered",
    "cofire": [
@@ -162,7 +162,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796756400,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796763600,
    "state": "triggered",
    "cofire": [
@@ -192,7 +192,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796742000,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796785200,
    "state": "triggered",
    "cofire": [
@@ -220,7 +220,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796742000,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796785200,
    "state": "triggered",
    "cofire": [
@@ -248,7 +248,35 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796742000,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
+   "expiry_ts": 1796785200,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:spx500:1796742000",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "spx500",
+   "symbol": "SPX500",
+   "class": "index",
+   "dir": "bear",
+   "stop": 7272.40142857,
+   "ref_entry": 7241.3,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796742000,
+   "created_ts": 1796814000,
    "expiry_ts": 1796785200,
    "state": "triggered",
    "cofire": [
@@ -276,7 +304,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796739300,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796746500,
    "state": "triggered",
    "cofire": [
@@ -304,7 +332,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796733900,
-   "created_ts": 1796810400,
+   "created_ts": 1796814000,
    "expiry_ts": 1796741100,
    "state": "triggered",
    "cofire": [
@@ -314,64 +342,6 @@
     "cam_rev:bear"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "cam_rev:solusd:1796724000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "solusd",
-   "symbol": "SOLUSD",
-   "class": "crypto",
-   "dir": "bear",
-   "stop": 61.438875,
-   "ref_entry": 60.01,
-   "pivot": 60.21375,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": true,
-   "trigger_ts": 1796724000,
-   "created_ts": 1796810400,
-   "expiry_ts": 1796731200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:spx500:1796724000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "spx500",
-   "symbol": "SPX500",
-   "class": "index",
-   "dir": "bear",
-   "stop": 7293.407,
-   "ref_entry": 7252.2,
-   "pivot": 7257.47,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1796724000,
-   "created_ts": 1796810400,
-   "expiry_ts": 1796731200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev",
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear",
-    "twob_ix:bear"
-   ],
-   "suppressed": 1
   }
  ]
 }
