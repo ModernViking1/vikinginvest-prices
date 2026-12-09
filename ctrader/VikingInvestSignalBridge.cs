@@ -415,6 +415,13 @@ namespace cAlgo.Robots
         // best favourable price seen, per open position.
         private Dictionary<long, double> _posOrigR   = new Dictionary<long, double>();
         private Dictionary<long, double> _posPeakPx  = new Dictionary<long, double>();
+        // Trailing-state PERSISTENCE (2026-12-09). _posPeakPx was in-memory only, so a restart
+        // mid-trade lost the ratcheted peak and RecoverTrailingOnStart could only lock break-even —
+        // an in-profit position (e.g. the +£1.5K Brent fma_sweep_cm held 15h overnight) then rode
+        // back to BE. Persist the peak to disk (like the daily-loss tracker) and, on restart, restore
+        // it / reconstruct it from bars-since-entry so the trail resumes from the locked level rather
+        // than break-even. Position Ids are broker-assigned and survive a cBot restart.
+        private string _trailStatePath;
         // Phase 4 — daily loss tracker. Realized R is summed per UTC day
         // (key = "yyyy-MM-dd") and persisted to disk so a cBot restart
         // mid-day doesn't reset the budget. When the day's negative R
@@ -448,6 +455,7 @@ namespace cAlgo.Robots
             _executionsPath  = System.IO.Path.Combine(_vikingDir, "executions.jsonl");
             _dailyLossPath   = System.IO.Path.Combine(_vikingDir, "daily_loss.txt");
             _pidMapPath      = System.IO.Path.Combine(_vikingDir, "position_signal_map.tsv");
+            _trailStatePath  = System.IO.Path.Combine(_vikingDir, "trail_state.tsv");
             LoadSeenIds();
             LoadDailyLossState();
             LoadPositionSignalMap();   // restore method linkage for positions opened before a restart
@@ -633,8 +641,10 @@ namespace cAlgo.Robots
                     {
                         double peak;
                         if (!_posPeakPx.TryGetValue(pos.Id, out peak) || peak == 0) peak = pos.EntryPrice;
-                        peak = isBuy ? Math.Max(peak, nowPx) : Math.Min(peak, nowPx);
-                        _posPeakPx[pos.Id] = peak;
+                        double newPeak = isBuy ? Math.Max(peak, nowPx) : Math.Min(peak, nowPx);
+                        if (newPeak != peak) { _posPeakPx[pos.Id] = newPeak; SaveTrailState(); }  // persist each advance
+                        else _posPeakPx[pos.Id] = newPeak;
+                        peak = newPeak;
                         bool armed = isBuy ? (peak >= pos.EntryPrice + 0.5 * origR)
                                            : (peak <= pos.EntryPrice - 0.5 * origR);
                         if (armed)
@@ -662,18 +672,96 @@ namespace cAlgo.Robots
         // sampler, and trailing resumes from here.
         private void RecoverTrailingOnStart()
         {
+            var persisted = LoadTrailState();
             foreach (var p in Positions)
             {
                 if (p.Label != OrderLabel || p.Symbol == null || p.EntryPrice <= 0) continue;
                 bool isBuy = p.TradeType == TradeType.Buy;
                 double price = isBuy ? p.Symbol.Bid : p.Symbol.Ask;
-                _posPeakPx[p.Id] = price;
-                if (isBuy ? (price > p.EntryPrice) : (price < p.EntryPrice))
+
+                // Original risk unit R — same source the live trail uses (take-profit, else stop).
+                double origR = 0;
+                if (p.TakeProfit.HasValue && p.TakeProfit.Value > 0) origR = Math.Abs(p.EntryPrice - p.TakeProfit.Value);
+                else if (p.StopLoss.HasValue) origR = Math.Abs(p.EntryPrice - p.StopLoss.Value);
+                if (origR > 0) _posOrigR[p.Id] = origR;
+
+                // Peak = persisted value if we have one; else reconstruct the high-water mark from
+                // bars since entry; else current price. This is exactly what a restart used to lose.
+                double peak;
+                if (!persisted.TryGetValue(p.Id, out peak) || peak <= 0)
+                    peak = ReconstructPeak(p, isBuy, price);
+                peak = isBuy ? Math.Max(peak, price) : Math.Min(peak, price);
+                _posPeakPx[p.Id] = peak;
+
+                // Armed (reached +0.5R)? Restore the ratcheted stop (peak -/+ 0.25R) — not just BE.
+                bool armed = origR > 0 && (isBuy ? (peak >= p.EntryPrice + 0.5 * origR)
+                                                 : (peak <= p.EntryPrice - 0.5 * origR));
+                if (armed)
                 {
-                    Print($"🔁 [VikingInvest] restart recovery: {p.SymbolName} pid={p.Id} in profit — locking break-even.");
+                    double desired = isBuy ? peak - 0.25 * origR : peak + 0.25 * origR;
+                    Print($"🔁 [VikingInvest] restart recovery: {p.SymbolName} pid={p.Id} peak={peak:F5} — restoring trail stop {desired:F5}.");
+                    RatchetStop(p, desired, isBuy);
+                }
+                else if (isBuy ? (price > p.EntryPrice) : (price < p.EntryPrice))
+                {
+                    Print($"🔁 [VikingInvest] restart recovery: {p.SymbolName} pid={p.Id} in profit (not yet armed) — locking break-even.");
                     RatchetStop(p, p.EntryPrice, isBuy);
                 }
             }
+            SaveTrailState();
+        }
+
+        // High-water mark since the position opened, from m5 bars — the fallback when there's no
+        // persisted peak (e.g. the state file was lost, or the position predates this build).
+        private double ReconstructPeak(Position p, bool isBuy, double fallback)
+        {
+            try
+            {
+                var bars = MarketData.GetBars(TimeFrame.Minute5, p.Symbol.Name);
+                if (bars == null || bars.Count == 0) return fallback;
+                double peak = isBuy ? double.MinValue : double.MaxValue;
+                for (int i = bars.Count - 1; i >= 0; i--)
+                {
+                    if (bars.OpenTimes[i] < p.EntryTime) break;
+                    peak = isBuy ? Math.Max(peak, bars.HighPrices[i]) : Math.Min(peak, bars.LowPrices[i]);
+                }
+                return (peak == double.MinValue || peak == double.MaxValue) ? fallback : peak;
+            }
+            catch (Exception ex) { Print($"[VikingInvest] peak reconstruct pid={p.Id} failed: {ex.Message}"); return fallback; }
+        }
+
+        // Persist the per-position trailing peak (one line "<posId>\t<peakPx>") so a restart resumes
+        // the ratchet instead of falling back to break-even. Small file; rewritten on each advance.
+        private void SaveTrailState()
+        {
+            try
+            {
+                var sb = new System.Text.StringBuilder();
+                foreach (var kv in _posPeakPx)
+                    sb.Append(kv.Key).Append('\t')
+                      .Append(kv.Value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+                IOFile.WriteAllText(_trailStatePath, sb.ToString());
+            }
+            catch (Exception ex) { Print($"⚠️ [VikingInvest] trail-state save failed: {ex.Message}"); }
+        }
+
+        private Dictionary<long, double> LoadTrailState()
+        {
+            var m = new Dictionary<long, double>();
+            try
+            {
+                if (string.IsNullOrEmpty(_trailStatePath) || !IOFile.Exists(_trailStatePath)) return m;
+                foreach (var raw in IOFile.ReadAllLines(_trailStatePath))
+                {
+                    var parts = raw.Split('\t');
+                    if (parts.Length >= 2 && long.TryParse(parts[0], out var id)
+                        && double.TryParse(parts[1], System.Globalization.NumberStyles.Float,
+                                           System.Globalization.CultureInfo.InvariantCulture, out var px))
+                        m[id] = px;
+                }
+            }
+            catch (Exception ex) { Print($"⚠️ [VikingInvest] trail-state load failed: {ex.Message}"); }
+            return m;
         }
 
         private void RatchetStop(Position p, double desired, bool isBuy)
@@ -1649,7 +1737,7 @@ namespace cAlgo.Robots
             PersistPositionSignalMap();   // keep the on-disk map in step with the live open set
             _positionMaxFavR.Remove(p.Id);
             _positionCloseSource.Remove(p.Id);
-            _posOrigR.Remove(p.Id); _posPeakPx.Remove(p.Id);   // trailing-state cleanup
+            _posOrigR.Remove(p.Id); _posPeakPx.Remove(p.Id); SaveTrailState();   // trailing-state cleanup + persist
             Print($"📒 [VikingInvest] Position closed {p.SymbolName} {p.TradeType} · " +
                   $"net={p.NetProfit:F2} R={realizedR:F2} signal={sigId ?? "(unlinked)"}");
 
