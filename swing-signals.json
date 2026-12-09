@@ -1,10 +1,66 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T17:00:00+00:00",
- "data_end_ts": 1796835600,
- "raw_signal_count": 21,
- "count": 4,
+ "generated": "2026-12-09T18:00:00+00:00",
+ "data_end_ts": 1796839200,
+ "raw_signal_count": 25,
+ "count": 6,
  "signals": [
+  {
+   "id": "twob_ix:jp225:1796835600",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "jp225",
+   "symbol": "JP225",
+   "class": "index",
+   "dir": "bear",
+   "stop": 60270.83214286,
+   "ref_entry": 60013.1,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796835600,
+   "created_ts": 1796839200,
+   "expiry_ts": 1796878800,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:nas100:1796835600",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "nas100",
+   "symbol": "NAS100",
+   "class": "index",
+   "dir": "bear",
+   "stop": 26905.55642857,
+   "ref_entry": 26708.2,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796835600,
+   "created_ts": 1796839200,
+   "expiry_ts": 1796878800,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bear"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:usdchf:1796809500",
    "strategy": "cam_rev",
@@ -22,16 +78,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796809500,
-   "created_ts": 1796835600,
+   "created_ts": 1796839200,
    "expiry_ts": 1796816700,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "fibgz_t"
    ],
    "cofire_dirs": [
-    "cam_rev:bull"
+    "cam_rev:bull",
+    "fibgz_t:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "cam_rev:dj30:1796800500",
@@ -50,7 +108,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796800500,
-   "created_ts": 1796835600,
+   "created_ts": 1796839200,
    "expiry_ts": 1796807700,
    "state": "triggered",
    "cofire": [
@@ -78,7 +136,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796800500,
-   "created_ts": 1796835600,
+   "created_ts": 1796839200,
    "expiry_ts": 1796807700,
    "state": "triggered",
    "cofire": [
@@ -106,7 +164,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1796756400,
-   "created_ts": 1796835600,
+   "created_ts": 1796839200,
    "expiry_ts": 1796763600,
    "state": "triggered",
    "cofire": [
@@ -117,7 +175,7 @@
     "cam_rev:bull",
     "twob_ix:bull"
    ],
-   "suppressed": 2
+   "suppressed": 1
   }
  ]
 }
