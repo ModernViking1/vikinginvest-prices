@@ -2,9 +2,67 @@
  "schema_version": 1,
  "generated": "2026-12-10T13:00:00+00:00",
  "data_end_ts": 1796907600,
- "raw_signal_count": 24,
- "count": 10,
+ "raw_signal_count": 26,
+ "count": 12,
  "signals": [
+  {
+   "id": "cam_rev:gbpcad:1796909400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "gbpcad",
+   "symbol": "GBPCAD",
+   "class": "minor",
+   "dir": "bull",
+   "stop": 1.85750218,
+   "ref_entry": 1.86194,
+   "pivot": 1.86180675,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796909400,
+   "created_ts": 1796907600,
+   "expiry_ts": 1796916600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:xauusd:1796909400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bull",
+   "stop": 3754.514975,
+   "ref_entry": 3801.695,
+   "pivot": 3795.86975,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796909400,
+   "created_ts": 1796907600,
+   "expiry_ts": 1796916600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "fibgz_t"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "fibgz_t:bull"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:jp225:1796901300",
    "strategy": "cam_rev",
