@@ -2,9 +2,67 @@
  "schema_version": 1,
  "generated": "2026-12-11T09:00:00+00:00",
  "data_end_ts": 1796979600,
- "raw_signal_count": 15,
- "count": 7,
+ "raw_signal_count": 17,
+ "count": 9,
  "signals": [
+  {
+   "id": "cam_rev:nzdjpy:1796981400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "nzdjpy",
+   "symbol": "NZDJPY",
+   "class": "minor",
+   "dir": "bear",
+   "stop": 87.2035175,
+   "ref_entry": 86.835,
+   "pivot": 86.871675,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796981400,
+   "created_ts": 1796979600,
+   "expiry_ts": 1796988600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:xauusd:1796981400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 3776.4837125,
+   "ref_entry": 3726.82,
+   "pivot": 3727.649625,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1796981400,
+   "created_ts": 1796979600,
+   "expiry_ts": 1796988600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "holygrail_cm_m15"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "holygrail_cm_m15:bear"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:audusd:1796980500",
    "strategy": "cam_rev",
