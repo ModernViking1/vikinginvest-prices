@@ -22,6 +22,7 @@ import datetime
 import urllib.request
 import urllib.parse
 from backtest_rsi_per_class import _bars_norm
+from trend_regime import build_regime, _at as _regime_at, CHOP_LO
 try:
     from zoneinfo import ZoneInfo
     _ET = ZoneInfo('America/New_York')
@@ -509,6 +510,76 @@ def fmt_session_edge(rows):
     return "\n".join(out)
 
 
+# ── Sub-component forward audit (2026-12-11) ─────────────────────────────────────────────────
+# Hold each LIVE strategy's SUB-COMPONENTS (regime tiers, trend-filter buckets) to the SAME both-OOS
+# forward standard as whole strategies, and FLAG any sub-component the live book relies on (up-sizes /
+# alerts on / keeps) that is not both-OOS positive forward. This is the check that would have caught
+# cam_rev R+ being treated as the "better" tier while it was actually -0.245R forward, both OOS halves
+# negative — a backtest tier claim that was never re-validated forward. Genuine-forward only.
+REGIME_TIERED = {'cam_rev'}          # strategies whose R+ (strong) tier is up-sized 1.5x + alerted
+SUBCOMP_MIN_N = 40                   # min forward n before a bucket is judged
+_REGIME_CACHE = {}
+def _regime_series(pair):
+    if pair not in _REGIME_CACHE:
+        b = _fwd_bars(pair, 'h1')
+        _REGIME_CACHE[pair] = build_regime(b) if len(b) > 60 else None
+    return _REGIME_CACHE[pair]
+
+def _subcomp_relied(dim, bucket):
+    """The sub-component the live system actually acts on / favours — so it MUST prove out forward."""
+    return (dim == 'trend-filter' and bucket == 'aligned') or (dim == 'regime' and bucket.startswith('R+'))
+
+def subcomponent_audit():
+    """Per-(live strategy, sub-component) forward record with both-OOS halves. `fails` is set when a
+    RELIED-ON bucket (trend-filter 'aligned', regime 'R+') is not both-OOS positive on n>=SUBCOMP_MIN_N."""
+    try:
+        log = json.load(open(LOG))
+    except Exception:
+        return []
+    base = log.get('baseline_data_end') or 0
+    track = log.get('tracking', {})
+    buckets = {}
+    for s in log.get('signals', {}).values():
+        st = s.get('strategy')
+        if st not in LIVE or s.get('status') != 'resolved' or 'r' not in s or not s.get('entry_ts'):
+            continue
+        if s['entry_ts'] <= track.get(st, base):
+            continue
+        row = (s['entry_ts'], s['r'])
+        aligned = _trend_aligned_fwd(s.get('pair'), s.get('tf'), s['entry_ts'], s.get('entry'), s.get('dir'))
+        buckets.setdefault((st, 'trend-filter', 'aligned' if aligned else 'not-aligned'), []).append(row)
+        if st in REGIME_TIERED:
+            reg = _regime_series(s.get('pair'))
+            if reg:
+                _, chop = _regime_at(reg, s['entry_ts'])
+                if chop is not None:
+                    tier = 'R+ (strong)' if chop < CHOP_LO else 'R- (range)'
+                    buckets.setdefault((st, 'regime', tier), []).append(row)
+    out = []
+    for (st, dim, bucket), rws in buckets.items():
+        rws.sort(); seq = [r for _, r in rws]; n = len(seq); m = n // 2
+        _, _, exp = agg(seq); _, _, eh = agg(seq[:m]); _, _, es = agg(seq[m:])
+        relied = _subcomp_relied(dim, bucket)
+        fails = relied and n >= SUBCOMP_MIN_N and not (exp > 0 and eh > 0 and es > 0)
+        out.append({'st': st, 'dim': dim, 'bucket': bucket, 'n': n, 'exp': exp,
+                    'eh': eh, 'es': es, 'relied': relied, 'fails': fails})
+    out.sort(key=lambda r: (r['st'], r['dim'], r['bucket']))
+    return out
+
+def fmt_subcomponent(rows):
+    if not rows:
+        return "SUB-COMPONENT AUDIT: no live forward data (or ohlc/regime unavailable)."
+    out = ["SUB-COMPONENT forward audit (live strategies' tiers/filters vs the both-OOS standard):",
+           f"  {'strategy':<13}{'component':<13}{'bucket':<16}{'n':>5}{'exp':>9}  {'OOS halves':<18}flag"]
+    for r in rows:
+        tag = ('⚠ RELIED-ON, FAILS both-OOS' if r['fails']
+               else ('relied-on ✓' if (r['relied'] and r['n'] >= SUBCOMP_MIN_N
+                                        and r['exp'] > 0 and r['eh'] > 0 and r['es'] > 0) else ''))
+        out.append(f"  {r['st']:<13}{r['dim']:<13}{r['bucket']:<16}{r['n']:>5}{r['exp']:>+8.3f}R  "
+                   f"[{r['eh']:>+6.3f}/{r['es']:>+6.3f}]  {tag}")
+    return "\n".join(out)
+
+
 def telegram_digest(rows, gaps):
     promote = [r for r in rows if r['verdict'] == 'PROMOTE' and not r['live']]
     drop = [r for r in rows if r['verdict'] == 'DROP']
@@ -558,6 +629,12 @@ def telegram_digest(rows, gaps):
         best = max(sess, key=lambda s: s['edge'])
         lines.append(f"\n\U0001F551 <b>Session edge</b>: none of the {len(sess)} live strategies clears the US-cash both-OOS bar yet "
                      f"(best: {best['st']} {best['edge']:+.3f}R, n={best['ni']}).")
+    subfail = [r for r in subcomponent_audit() if r['fails']]
+    if subfail:
+        lines.append("\n\U0001F9EA <b>Sub-component audit</b> (a tier/filter the live book RELIES ON but is NOT both-OOS positive forward — the cam_rev-R+ trap):")
+        for r in subfail:
+            lines.append(f"  • {r['st']} {r['dim']} <b>{r['bucket']}</b>: forward {r['exp']:+.3f}R "
+                         f"(n={r['n']}, OOS [{r['eh']:+.3f}/{r['es']:+.3f}]) — relied on, not validated")
     if not promote and not drop:
         lines.append("\nNo promotions or drops this week — all observers still accruing.")
     lines.append(f"\n{len(watch)} observer(s) on watch. Full table in the job log.")
@@ -613,6 +690,8 @@ def main():
           ', '.join(reobs) or 'none', "| LEAD: cam_rev" if 'cam_rev' in reobs else "")
     print("\n" + "=" * 84)
     print(fmt_session_edge(session_edge_live()))
+    print("\n" + "=" * 84)
+    print(fmt_subcomponent(subcomponent_audit()))
     gaps = gap_rows(rows, live_records())
     print("\n" + "=" * 84)
     print(fmt_gap_table(gaps))
