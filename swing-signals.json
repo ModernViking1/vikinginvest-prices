@@ -2,9 +2,95 @@
  "schema_version": 1,
  "generated": "2026-12-15T08:00:00+00:00",
  "data_end_ts": 1797321600,
- "raw_signal_count": 37,
- "count": 9,
+ "raw_signal_count": 40,
+ "count": 11,
  "signals": [
+  {
+   "id": "cam_rev:dj30:1797322500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "dj30",
+   "symbol": "DJ30",
+   "class": "index",
+   "dir": "bear",
+   "stop": 49214.7005,
+   "ref_entry": 48852.4,
+   "pivot": 48920.005,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797322500,
+   "created_ts": 1797321600,
+   "expiry_ts": 1797329700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "twob_ix:bear"
+   ],
+   "suppressed": 2
+  },
+  {
+   "id": "cam_rev:eurnzd:1797322500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "eurnzd",
+   "symbol": "EURNZD",
+   "class": "minor",
+   "dir": "bull",
+   "stop": 2.00434745,
+   "ref_entry": 2.007,
+   "pivot": 2.0068945,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797322500,
+   "created_ts": 1797321600,
+   "expiry_ts": 1797329700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "cam_rev:usoil:1797322500",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "usoil",
+   "symbol": "USOIL",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 86.859075,
+   "ref_entry": 86.11,
+   "pivot": 86.33575,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797322500,
+   "created_ts": 1797321600,
+   "expiry_ts": 1797329700,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:fra40:1797321600",
    "strategy": "cam_rev",
@@ -230,36 +316,6 @@
     "cam_rev:bear"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "cam_rev:dj30:1797243300",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "dj30",
-   "symbol": "DJ30",
-   "class": "index",
-   "dir": "bear",
-   "stop": 49506.095,
-   "ref_entry": 49260.0,
-   "pivot": 49294.95,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797243300,
-   "created_ts": 1797321600,
-   "expiry_ts": 1797250500,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev",
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear",
-    "twob_ix:bear"
-   ],
-   "suppressed": 1
   }
  ]
 }
