@@ -2,37 +2,9 @@
  "schema_version": 1,
  "generated": "2026-12-15T14:00:00+00:00",
  "data_end_ts": 1797343200,
- "raw_signal_count": 30,
+ "raw_signal_count": 32,
  "count": 13,
  "signals": [
-  {
-   "id": "twob_ix:nas100:1797339600",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "nas100",
-   "symbol": "NAS100",
-   "class": "index",
-   "dir": "bear",
-   "stop": 26267.99571429,
-   "ref_entry": 26226.2,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797339600,
-   "created_ts": 1797343200,
-   "expiry_ts": 1797382800,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bear"
-   ],
-   "suppressed": 1
-  },
   {
    "id": "cam_rev:xagusd:1797334200",
    "strategy": "cam_rev",
@@ -54,12 +26,14 @@
    "expiry_ts": 1797341400,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "holygrail_cm_m15"
    ],
    "cofire_dirs": [
-    "cam_rev:bear"
+    "cam_rev:bear",
+    "holygrail_cm_m15:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "cam_rev:eursgd:1797330600",
@@ -352,6 +326,34 @@
    "dir": "bear",
    "stop": 59141.675,
    "ref_entry": 58894.8,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797264000,
+   "created_ts": 1797343200,
+   "expiry_ts": 1797307200,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:nas100:1797264000",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "nas100",
+   "symbol": "NAS100",
+   "class": "index",
+   "dir": "bear",
+   "stop": 26693.57857143,
+   "ref_entry": 26513.6,
    "pivot": null,
    "rr": 2.0,
    "r_pct": 1.0,
