@@ -2,7 +2,7 @@
  "schema_version": 1,
  "generated": "2026-12-17T15:00:00+00:00",
  "data_end_ts": 1797519600,
- "raw_signal_count": 39,
+ "raw_signal_count": 38,
  "count": 12,
  "signals": [
   {
@@ -58,6 +58,34 @@
    ],
    "cofire_dirs": [
     "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
+  {
+   "id": "twob_ix:dj30:1797516000",
+   "strategy": "twob_ix",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "dj30",
+   "symbol": "DJ30",
+   "class": "index",
+   "dir": "bear",
+   "stop": 48283.50928571,
+   "ref_entry": 48181.6,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797516000,
+   "created_ts": 1797519600,
+   "expiry_ts": 1797559200,
+   "state": "triggered",
+   "cofire": [
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "twob_ix:bear"
    ],
    "suppressed": 0
   },
@@ -318,36 +346,6 @@
     "cam_rev:bull"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "cam_rev:dj30:1797448500",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "dj30",
-   "symbol": "DJ30",
-   "class": "index",
-   "dir": "bear",
-   "stop": 48474.22975,
-   "ref_entry": 48031.0,
-   "pivot": 48073.4475,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797448500,
-   "created_ts": 1797519600,
-   "expiry_ts": 1797455700,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev",
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear",
-    "twob_ix:bear"
-   ],
-   "suppressed": 1
   }
  ]
 }
