@@ -1,10 +1,38 @@
 {
  "schema_version": 1,
- "generated": "2026-12-17T14:00:00+00:00",
- "data_end_ts": 1797516000,
- "raw_signal_count": 31,
- "count": 10,
+ "generated": "2026-12-17T15:00:00+00:00",
+ "data_end_ts": 1797519600,
+ "raw_signal_count": 38,
+ "count": 12,
  "signals": [
+  {
+   "id": "cam_rev:usdchf:1797518700",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "usdchf",
+   "symbol": "USDCHF",
+   "class": "major",
+   "dir": "bull",
+   "stop": 0.86890045,
+   "ref_entry": 0.8714,
+   "pivot": 0.8710845,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797518700,
+   "created_ts": 1797519600,
+   "expiry_ts": 1797525900,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:eurusd:1797516900",
    "strategy": "cam_rev",
@@ -22,7 +50,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797516900,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797524100,
    "state": "triggered",
    "cofire": [
@@ -50,7 +78,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797514200,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797521400,
    "state": "triggered",
    "cofire": [
@@ -78,16 +106,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797512400,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797519600,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "twob_ix"
    ],
    "cofire_dirs": [
-    "cam_rev:bear"
+    "cam_rev:bear",
+    "twob_ix:bear"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "cam_rev:eursgd:1797510600",
@@ -106,7 +136,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797510600,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797517800,
    "state": "triggered",
    "cofire": [
@@ -134,7 +164,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797505200,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797512400,
    "state": "triggered",
    "cofire": [
@@ -162,7 +192,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797501600,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797508800,
    "state": "triggered",
    "cofire": [
@@ -190,7 +220,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797498000,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797541200,
    "state": "triggered",
    "cofire": [
@@ -200,6 +230,38 @@
     "twob_ix:bear"
    ],
    "suppressed": 0
+  },
+  {
+   "id": "cam_rev:xauusd:1797494400",
+   "strategy": "cam_rev",
+   "regime": "strong",
+   "risk_mult": 1.5,
+   "pair": "xauusd",
+   "symbol": "XAUUSD",
+   "class": "comm",
+   "dir": "bear",
+   "stop": 3710.0462875,
+   "ref_entry": 3680.235,
+   "pivot": 3682.650375,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797494400,
+   "created_ts": 1797519600,
+   "expiry_ts": 1797501600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "fibgz_t",
+    "holygrail_cm_m15"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "fibgz_t:bear",
+    "holygrail_cm_m15:bull"
+   ],
+   "suppressed": 2
   },
   {
    "id": "cam_rev:cadjpy:1797492600",
@@ -218,7 +280,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797492600,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797499800,
    "state": "triggered",
    "cofire": [
@@ -246,7 +308,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797491700,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797498900,
    "state": "triggered",
    "cofire": [
@@ -274,16 +336,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797448500,
-   "created_ts": 1797516000,
+   "created_ts": 1797519600,
    "expiry_ts": 1797455700,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "twob_ix"
    ],
    "cofire_dirs": [
-    "cam_rev:bear"
+    "cam_rev:bear",
+    "twob_ix:bear"
    ],
-   "suppressed": 0
+   "suppressed": 1
   }
  ]
 }
