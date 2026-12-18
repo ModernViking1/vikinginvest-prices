@@ -1,35 +1,35 @@
 {
  "schema_version": 1,
- "generated": "2026-12-18T07:00:00+00:00",
- "data_end_ts": 1797577200,
- "raw_signal_count": 28,
- "count": 4,
+ "generated": "2026-12-18T08:00:00+00:00",
+ "data_end_ts": 1797580800,
+ "raw_signal_count": 26,
+ "count": 2,
  "signals": [
   {
-   "id": "twob_ix:fra40:1797534000",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
+   "id": "cam_rev:fra40:1797579900",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
    "pair": "fra40",
    "symbol": "FRA40",
    "class": "index",
    "dir": "bear",
-   "stop": 8075.71928571,
-   "ref_entry": 8061.2,
-   "pivot": null,
-   "rr": 2.0,
+   "stop": 8100.60075,
+   "ref_entry": 8081.1,
+   "pivot": 8082.0575,
+   "rr": 1.0,
    "r_pct": 1.0,
    "entry_mode": "limit",
    "demo_only": false,
-   "trigger_ts": 1797534000,
-   "created_ts": 1797577200,
-   "expiry_ts": 1797577200,
+   "trigger_ts": 1797579900,
+   "created_ts": 1797580800,
+   "expiry_ts": 1797587100,
    "state": "triggered",
    "cofire": [
-    "twob_ix"
+    "cam_rev"
    ],
    "cofire_dirs": [
-    "twob_ix:bear"
+    "cam_rev:bear"
    ],
    "suppressed": 0
   },
@@ -50,7 +50,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1797505200,
-   "created_ts": 1797577200,
+   "created_ts": 1797580800,
    "expiry_ts": 1797512400,
    "state": "triggered",
    "cofire": [
@@ -62,62 +62,6 @@
     "fibgz_t:bear"
    ],
    "suppressed": 1
-  },
-  {
-   "id": "cam_rev:cadjpy:1797492600",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "cadjpy",
-   "symbol": "CADJPY",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 112.2479575,
-   "ref_entry": 112.097,
-   "pivot": 112.129075,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797492600,
-   "created_ts": 1797577200,
-   "expiry_ts": 1797499800,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:usdzar:1797491700",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "usdzar",
-   "symbol": "USDZAR",
-   "class": "minor",
-   "dir": "bull",
-   "stop": 17.62679878,
-   "ref_entry": 17.69022,
-   "pivot": 17.68330275,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797491700,
-   "created_ts": 1797577200,
-   "expiry_ts": 1797498900,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bull"
-   ],
-   "suppressed": 0
   }
  ]
 }
