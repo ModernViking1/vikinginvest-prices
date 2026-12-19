@@ -1,0 +1,24 @@
+{
+  "title_month": "December 2026",
+  "headline": "The programme remains <b>net-positive</b> in live demo forward-testing, but this was a <b>giveback period</b>: since our November update the book is down <b>{period_net}</b>, almost entirely in <b>Odin</b>, our lead equity strategy. The final week recovered strongly (<b>{week_net}</b>). The legacy wind-down is now complete, so the book is concentrated on the two strategies with a positive live record.",
+  "engine_body": "Odin is our lead systematic equity strategy &mdash; it takes disciplined entries in both directions and manages exits to let winners run while capping losers. This period it gave back <b>{odin_period_net}</b> across {odin_period_n} trades, and its per-trade average fell from +0.12R at our last update to <b>{odin_avgr}</b>.",
+  "engine_honest": "An honest read: Odin's cumulative dollar result ({odin_net}) remains clearly positive, but it is concentrated in a small number of large winners &mdash; its ten best trades account for more than its entire net result. Its per-trade average ({odin_avgr}) is now below the +0.11&ndash;0.17R backtest model, a wider gap than we flagged in November. We treat this as a watch item against pre-defined review criteria, not as a reason to scale.",
+  "market_title": "Market context &mdash; the regime test",
+  "market": [
+    "November's result came largely from the short side during a sharp sell-off in crowded technology names. This period that positioning reversed: Odin stayed short-biased (<b>{odin_short_n} shorts vs {odin_long_n} longs</b>), and the shorts lost <b>{odin_short_net}</b> as the market retraced against them, while the long side made <b>{odin_long_net}</b>.",
+    "That is a fair test of the regime-agnostic design. The strategy did take profitable longs, but its short-side exposure lagged the turn. How quickly the book rebalances direction after a regime shift is the main thing we are reviewing next."
+  ],
+  "rest": [
+    "<b>Thor</b> &mdash; {thor_net} net ({thor_avgr}, {thor_n} trades): our second profitable strategy, a complementary reversal model. It now runs on its most robust instruments only and traded rarely this period ({thor_period_n} trades, {thor_period_net}).",
+    "<b>The legacy group</b> &mdash; wind-down complete. No legacy trades since November; collectively net {legacy_net}, now closed."
+  ],
+  "rest_close": "The two proven strategies have generated <b>{proven_net}</b> in live demo; the closed legacy group gave back {legacy_net}, leaving the programme <b>net-positive at {programme_net}</b>.",
+  "actions": [
+    "<b>Completed the legacy wind-down</b> &mdash; no further legacy trades; the book is concentrated on the two strategies with a positive live record.",
+    "<b>Kept Thor on its reduced, most-robust universe</b> while its live sample builds.",
+    "<b>Put Odin on structured watch</b> &mdash; a weekly live-versus-model review with pre-defined criteria for scaling back if the per-trade gap persists.",
+    "<b>Added automated out-of-sample checks on every strategy component</b>, so no element of the book is relied on without forward evidence.",
+    "<b>Identified a holiday-session exit-timing gap</b> (early market closes) and scoped a fix ahead of the next holiday period."
+  ],
+  "outlook": "The thesis is unchanged &mdash; <b>prove what works, remove what doesn't</b> &mdash; but this period was a reminder that one strong month is not a trend. Odin remains net-positive and recovered in the final week, yet its per-trade edge is below the backtest model and its result is concentrated in a few large trades. We continue forward-testing on demo capital only, with explicit criteria for scaling back, and will report against them next month."
+}

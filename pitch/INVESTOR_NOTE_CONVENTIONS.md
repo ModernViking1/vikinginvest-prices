@@ -1,58 +1,63 @@
-# Investor note — conventions (READ before producing any investor note)
+# Investor Update — conventions (READ before producing any investor update)
 
-Monthly investor-facing performance note. Keep it **consistent month-to-month** and
-**honest**. When asked for "an updated investor note / deck", follow this.
+The monthly **Investor Update** must look identical month to month. The canonical layout is the
+**November 2026 Investor Update** (header band → headline + 4 KPI tiles → "The engine — Odin" →
+market context → rest of the book → net-P&L-by-strategy bars → cumulative P&L line →
+management-information table → portfolio actions → outlook → disclaimer box).
+`build_investor_update.py` reproduces it. Do **not** use `build_pitch.py` (that's the June
+pitch deck, a different document) and do not invent a new layout.
 
-## How to generate (the canonical, consistent way)
+## How to produce next month's update
 ```bash
-cd pitch && python3 build_monthly_note.py            # period = latest month in data
-cd pitch && python3 build_monthly_note.py --period 2026-12
+cd pitch
+cp updates/2026-12.json updates/2027-01.json     # then rewrite the prose for the new period
+python3 build_investor_update.py --period 2027-01           # draft → out/investor-update-2027-01.{html,pdf,png}
+# owner reviews the PNG/PDF … then, once approved and sent:
+python3 build_investor_update.py --period 2027-01 --record  # logs as_of to updates/history.json
 ```
-- Output: `pitch/investor-note-<YYYY-MM>.pdf` (one per month, archived).
-- Figures are computed **live from `equity-executions.json`** (strategy `ma_pull_eq`) — never hand-typed.
-- Visual style is **imported from `build_pitch.py`** (same fonts/colours/header/footer as the main
-  `investor-pitch.pdf`), so every note matches the deck. Needs `reportlab` (`pip install reportlab`).
+- **Numbers**: computed live from `equity-executions.json` — never hand-typed.
+- **Prose**: `updates/<YYYY-MM>.json`, with `{placeholders}` filled from the data
+  (`period_net`, `week_net`, `odin_net`, `odin_avgr`, `odin_long_net`, `odin_short_net`,
+  `thor_net`, `legacy_net`, `proven_net`, `programme_net`, … — see `placeholders()`).
+- **"This period"** = since the previous entry's `as_of` in `updates/history.json`.
+  Only run `--record` after the owner approves, or the next period's baseline is wrong.
+- Rendering: `render.js` (Node + the pre-installed Playwright). Python Playwright isn't installed.
 
-## Scope — Odin (the equity/MA strategy) ONLY
-- The note covers **`ma_pull_eq` = codename "Odin"** — the one genuinely profitable strategy
-  (net +£166k demo as of 2026-12, positive every month).
-- **Do NOT present a combined / multi-strategy / whole-book return.** As of Dec 2026 the other books
-  are net-**negative** (demo): swing ≈ −£343k, intraday ≈ −£210k; combined all-books ≈ −£457k. Those
-  are internal R&D, **not investor-facing**. Presenting Odin's gains as the program's return would be
-  materially misleading. The note says explicitly it is "the Odin strategy only".
-- Scope was confirmed by the owner (2026-12-19): equity/MA strategy only.
+## Scope
+- **The systematic equity book (MT5)**, headlined by **Odin** (`ma_pull_eq`). The table lists all
+  nine equity strategies by codename; "Programme net" = equity book total.
+- Currency is **USD ($)**, demo account base **$1,000,000**. (Not £.)
+- **Never include the cTrader swing / intraday books** or present a combined all-books return. As of
+  Dec 2026 they're net-negative R&D (swing ≈ −$343k, intraday ≈ −$210k) and not investor-facing.
 
-## Non-negotiable honesty guardrails
-1. **DEMO / simulated** label on every note — these are not returns on client capital. Say it plainly.
-2. **Net figures** headline (`profit_ccy` is already net of commission + financing; gross shown as a
-   footnote). Gross ≠ gross_ccy+commission exactly because of swaps.
-3. **"October is an outlier"** — Oct was an exceptional-volatility month (+£112k) vs Nov +£36k / Dec +£18k.
-   The note guides to the recent run-rate, NOT October's, as the base case. Don't imply Oct's pace continues.
-4. **Lower-WR / higher-conviction** profile (~47% WR) — note that returns come from winners > losers and
-   that losing streaks happen.
-5. Never claim a sub-strategy/tier is "better" without a both-OOS forward number (see the cam_rev R+
-   lesson — a backtest tier claim advertised as profitable that was actually negative forward).
+## Honesty guardrails (non-negotiable)
+1. Header pill + disclaimer: **demo / live forward-test, not audited live returns.**
+2. **If the period was down, the headline says so.** The tiles show "Since last update · net"
+   (not a cherry-picked best week). A good final week can be mentioned, never lead.
+3. Always include the **honest-read caption**: per-trade R vs the +0.11–0.17R backtest model,
+   and concentration (Dec 2026: Odin's top-10 trades = 121% of its net).
+4. Market context is described **from the book's own data** (long/short split, which side made
+   money). Don't assert specific macro events you can't verify — the owner adds macro colour.
+5. Never call a tier/filter/sub-strategy "better" without a both-OOS forward number
+   (cam_rev R+ lesson).
+6. Send the draft for the owner to vet **before** it goes to any investor.
 
-## IP-shield (same rule as RULES_VERSION_NOTES / release notes)
-Narrative arc only. **No** rule mechanics (no "moving average", "pullback", "mean-reversion"),
-**no** threshold values, **no** file/function names, **no** class-by-class WR breakdown.
-Call it "a systematic, rules-based equity strategy (codename Odin)".
+## IP shield
+Narrative only: no rule mechanics ("moving average", "pullback", "mean-reversion"), no
+thresholds, no file/function names. Codenames only.
 
-## Nordic codename map (NICE) — equity book
-| real tag | codename |
-|---|---|
-| ma_pull_eq | **Odin** |
-| turtle_soup_eq | Thor |
-| volbreak_eq | Freya |
-| fib_eq | Baldr |
-| threepush_eq | Tyr |
-| twob_eq | Loki |
-| holygrail_eq | Heimdall |
-| holygrail_eq_m15 | Vidar |
-| turtle_soup_eq_m15 | Njord |
+| tag | codename | | tag | codename |
+|---|---|---|---|---|
+| ma_pull_eq | **Odin** | | twob_eq | Loki |
+| turtle_soup_eq | **Thor** | | threepush_eq | Tyr |
+| holygrail_eq_m15 | Vidar | | turtle_soup_eq_m15 | Njord |
+| volbreak_eq | Freya | | holygrail_eq | Heimdall |
+| fib_eq | Baldr | | | |
 
-## Workflow when asked
-1. Rerun `build_monthly_note.py` (always use live numbers — don't trust a remembered figure).
-2. Sanity-check the computed totals against the weekly `live_r_check.py` output.
-3. Send the PDF for the owner to vet **before** it goes to any investor (compliance-sensitive).
-4. Keep `build_monthly_note.py` + this file committed so the format never drifts.
+"Proven" = Odin + Thor; everything else is the legacy group.
+
+## History
+- 2026-11 (as_of 2026-11-20): Odin $+190,287 (413 trades, +0.12R), programme $+121,750.
+  Made with a scratchpad-only generator that was lost; figures re-derived and reconcile exactly.
+- 2026-12 (as_of 2026-12-18): Odin $+166,244 (754, +0.04R), programme $+97,087, period −$24,663
+  (giveback), final week +$44,142, legacy wind-down complete.
