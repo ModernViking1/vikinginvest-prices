@@ -2,9 +2,67 @@
  "schema_version": 1,
  "generated": "2026-12-22T08:00:00+00:00",
  "data_end_ts": 1797926400,
- "raw_signal_count": 27,
+ "raw_signal_count": 29,
  "count": 12,
  "signals": [
+  {
+   "id": "cam_rev:nzdjpy:1797927300",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "nzdjpy",
+   "symbol": "NZDJPY",
+   "class": "minor",
+   "dir": "bull",
+   "stop": 86.5331825,
+   "ref_entry": 86.692,
+   "pivot": 86.659325,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797927300,
+   "created_ts": 1797926400,
+   "expiry_ts": 1797934500,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull"
+   ],
+   "suppressed": 1
+  },
+  {
+   "id": "cam_rev:spx500:1797927300",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "spx500",
+   "symbol": "SPX500",
+   "class": "index",
+   "dir": "bull",
+   "stop": 7310.57325,
+   "ref_entry": 7342.9,
+   "pivot": 7334.6825,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1797927300,
+   "created_ts": 1797926400,
+   "expiry_ts": 1797934500,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "twob_ix:bull"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:cadjpy:1797924600",
    "strategy": "cam_rev",
@@ -186,34 +244,6 @@
    "scaled_legs": 3
   },
   {
-   "id": "twob_ix:spx500:1797876000",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "spx500",
-   "symbol": "SPX500",
-   "class": "index",
-   "dir": "bull",
-   "stop": 7321.01714286,
-   "ref_entry": 7347.8,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797876000,
-   "created_ts": 1797926400,
-   "expiry_ts": 1797919200,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bull"
-   ],
-   "suppressed": 0
-  },
-  {
    "id": "cam_rev:eursgd:1797872400",
    "strategy": "cam_rev",
    "regime": "range",
@@ -316,34 +346,6 @@
    "trigger_ts": 1797850800,
    "created_ts": 1797926400,
    "expiry_ts": 1797858000,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bull"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:nzdjpy:1797843600",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "nzdjpy",
-   "symbol": "NZDJPY",
-   "class": "minor",
-   "dir": "bull",
-   "stop": 86.31015,
-   "ref_entry": 86.533,
-   "pivot": 86.4735,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1797843600,
-   "created_ts": 1797926400,
-   "expiry_ts": 1797850800,
    "state": "triggered",
    "cofire": [
     "cam_rev"
