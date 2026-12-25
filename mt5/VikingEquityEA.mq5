@@ -90,7 +90,11 @@ input bool   InpWeekendFlat        = true;   // close EA positions before the we
                                              //   the Fri->Mon gap is -0.043R / 54% adverse; a flat-before-weekend
                                              //   rule ~2x's the book's expectancy (+0.013 vs +0.006R).
 input int    InpWkndFlatMinBefore  = 10;     // flatten this many minutes before a symbol's FRIDAY session close
-input bool   InpIntradayFlat        = false;  // INTRADAY SESSION-FLAT — DISABLED 2026-11-16 (user). It was a BLUNT
+input bool   InpIntradayFlat        = true;   // INTRADAY SESSION-FLAT — RE-ENABLED 2026-12-25 (user, option B: HALF-SIZE overnight, see
+                                             // KeepFrac). Trigger: 2026-12-22 US open — 5 overnight ma_pull positions gapped
+                                             // past stops in one rotation (long semis/tech + short defensives, -$46k), and live
+                                             // per-trade edge (~+0.02R net) is not paying for the overnight tail.
+                                             // History: DISABLED 2026-11-16 (user). It was a BLUNT
                                              // fix for the overnight gap-through tail (2026-11-03: ma_pull longs
                                              // gapped past stops at the open). The over-extension STRETCH GATE
                                              // (bridge-side _ma_stretch_ok) is the PRECISE fix: it already drops the
@@ -102,7 +106,7 @@ input bool   InpIntradayFlat        = false;  // INTRADAY SESSION-FLAT — DISAB
                                              // STRATEGY-SPECIFIC (swing h1/4h books were always meant to hold).
 input string InpIntradayFlatStrats  = "ma_pull_eq"; // comma list of strategy tags (comment prefix) to flatten at
                                              // the close, e.g. "ma_pull_eq,holygrail_eq_m15". Others untouched.
-input double InpIntradayFlatKeepFrac= 0.0;   // fraction of the position to KEEP overnight: 0.0 = full flat (the
+input double InpIntradayFlatKeepFrac= 0.5;   // 2026-12-25: 0.5 (user, option B). fraction of the position to KEEP overnight: 0.0 = full flat (the
                                              // study's recommendation); 0.5 = half-size overnight (keeps ~89% of
                                              // edge, cuts the gap tail ~70%). Trims once per day held into close.
 input int    InpIntradayFlatMinBefore = 10;  // trim/flatten this many minutes before the symbol's session close
