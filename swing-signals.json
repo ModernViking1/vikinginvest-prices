@@ -2,36 +2,38 @@
  "schema_version": 1,
  "generated": "2026-12-28T17:00:00+00:00",
  "data_end_ts": 1798477200,
- "raw_signal_count": 20,
+ "raw_signal_count": 21,
  "count": 5,
  "signals": [
   {
-   "id": "twob_ix:spx500:1798470000",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
+   "id": "cam_rev:spx500:1798477200",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
    "pair": "spx500",
    "symbol": "SPX500",
    "class": "index",
    "dir": "bull",
-   "stop": 7385.32642857,
-   "ref_entry": 7396.6,
-   "pivot": null,
-   "rr": 2.0,
+   "stop": 7396.9965,
+   "ref_entry": 7415.6,
+   "pivot": 7414.965,
+   "rr": 1.0,
    "r_pct": 1.0,
    "entry_mode": "limit",
    "demo_only": false,
-   "trigger_ts": 1798470000,
+   "trigger_ts": 1798477200,
    "created_ts": 1798477200,
-   "expiry_ts": 1798513200,
+   "expiry_ts": 1798484400,
    "state": "triggered",
    "cofire": [
+    "cam_rev",
     "twob_ix"
    ],
    "cofire_dirs": [
+    "cam_rev:bull",
     "twob_ix:bull"
    ],
-   "suppressed": 0
+   "suppressed": 1
   },
   {
    "id": "cam_rev:eurnzd:1798456500",
