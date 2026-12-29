@@ -2,9 +2,39 @@
  "schema_version": 1,
  "generated": "2026-12-29T12:00:00+00:00",
  "data_end_ts": 1798545600,
- "raw_signal_count": 27,
+ "raw_signal_count": 28,
  "count": 12,
  "signals": [
+  {
+   "id": "cam_rev:dj30:1798547400",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "dj30",
+   "symbol": "DJ30",
+   "class": "index",
+   "dir": "bull",
+   "stop": 50383.9315,
+   "ref_entry": 50483.8,
+   "pivot": 50464.215,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1798547400,
+   "created_ts": 1798545600,
+   "expiry_ts": 1798554600,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bull",
+    "twob_ix:bull"
+   ],
+   "suppressed": 2
+  },
   {
    "id": "cam_rev:eurusd:1798545600",
    "strategy": "cam_rev",
@@ -32,34 +62,6 @@
     "cam_rev:bear"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "twob_ix:dj30:1798542000",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "dj30",
-   "symbol": "DJ30",
-   "class": "index",
-   "dir": "bull",
-   "stop": 50379.21357143,
-   "ref_entry": 50421.8,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1798542000,
-   "created_ts": 1798545600,
-   "expiry_ts": 1798585200,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bull"
-   ],
-   "suppressed": 1
   },
   {
    "id": "cam_rev:de40:1798541100",
