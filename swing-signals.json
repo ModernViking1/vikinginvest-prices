@@ -1,10 +1,38 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30T17:00:00+00:00",
- "data_end_ts": 1798650000,
- "raw_signal_count": 21,
+ "generated": "2026-12-30T18:00:00+00:00",
+ "data_end_ts": 1798653600,
+ "raw_signal_count": 22,
  "count": 7,
  "signals": [
+  {
+   "id": "cam_rev:btcusd:1798653600",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.75,
+   "pair": "btcusd",
+   "symbol": "BTCUSD",
+   "class": "crypto",
+   "dir": "bear",
+   "stop": 48932.46,
+   "ref_entry": 48357.88,
+   "pivot": 48459.35,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": true,
+   "trigger_ts": 1798653600,
+   "created_ts": 1798653600,
+   "expiry_ts": 1798660800,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:usdchf:1798642800",
    "strategy": "cam_rev",
@@ -22,7 +50,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798642800,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798650000,
    "state": "triggered",
    "cofire": [
@@ -32,36 +60,6 @@
     "cam_rev:bull"
    ],
    "suppressed": 0
-  },
-  {
-   "id": "cam_rev:fra40:1798628400",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "fra40",
-   "symbol": "FRA40",
-   "class": "index",
-   "dir": "bull",
-   "stop": 8383.51425,
-   "ref_entry": 8394.6,
-   "pivot": 8394.1925,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1798628400,
-   "created_ts": 1798650000,
-   "expiry_ts": 1798635600,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev",
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bull",
-    "twob_ix:bull"
-   ],
-   "suppressed": 1
   },
   {
    "id": "cam_rev:xrpusd:1798622100",
@@ -80,7 +78,7 @@
    "entry_mode": "limit",
    "demo_only": true,
    "trigger_ts": 1798622100,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798629300,
    "state": "triggered",
    "cofire": [
@@ -108,7 +106,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798618500,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798625700,
    "state": "triggered",
    "cofire": [
@@ -136,7 +134,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798617600,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798624800,
    "state": "triggered",
    "cofire": [
@@ -164,7 +162,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798614900,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798622100,
    "state": "triggered",
    "cofire": [
@@ -192,16 +190,18 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798614900,
-   "created_ts": 1798650000,
+   "created_ts": 1798653600,
    "expiry_ts": 1798622100,
    "state": "triggered",
    "cofire": [
-    "cam_rev"
+    "cam_rev",
+    "gbreak"
    ],
    "cofire_dirs": [
-    "cam_rev:bear"
+    "cam_rev:bear",
+    "gbreak:bear"
    ],
-   "suppressed": 0
+   "suppressed": 1
   }
  ]
 }
