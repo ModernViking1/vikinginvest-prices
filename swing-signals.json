@@ -2,9 +2,37 @@
  "schema_version": 1,
  "generated": "2026-12-30T08:00:00+00:00",
  "data_end_ts": 1798617600,
- "raw_signal_count": 25,
+ "raw_signal_count": 27,
  "count": 9,
  "signals": [
+  {
+   "id": "cam_rev:eurnzd:1798617600",
+   "strategy": "cam_rev",
+   "regime": "range",
+   "risk_mult": 0.375,
+   "pair": "eurnzd",
+   "symbol": "EURNZD",
+   "class": "minor",
+   "dir": "bear",
+   "stop": 1.9865072,
+   "ref_entry": 1.98222,
+   "pivot": 1.983942,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1798617600,
+   "created_ts": 1798617600,
+   "expiry_ts": 1798624800,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:nas100:1798616700",
    "strategy": "cam_rev",
@@ -85,41 +113,15 @@
    "state": "triggered",
    "cofire": [
     "cam_rev",
-    "gbreak"
+    "gbreak",
+    "holygrail_cm_m15"
    ],
    "cofire_dirs": [
     "cam_rev:bear",
-    "gbreak:bear"
+    "gbreak:bear",
+    "holygrail_cm_m15:bull"
    ],
-   "suppressed": 3
-  },
-  {
-   "id": "cam_rev:eurnzd:1798560000",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.375,
-   "pair": "eurnzd",
-   "symbol": "EURNZD",
-   "class": "minor",
-   "dir": "bear",
-   "stop": 1.98827675,
-   "ref_entry": 1.98408,
-   "pivot": 1.9859475,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1798560000,
-   "created_ts": 1798617600,
-   "expiry_ts": 1798567200,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
-   ],
-   "suppressed": 0
+   "suppressed": 4
   },
   {
    "id": "twob_ix:fra40:1798552800",
