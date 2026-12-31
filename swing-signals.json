@@ -1,10 +1,38 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31T19:00:00+00:00",
- "data_end_ts": 1798743600,
- "raw_signal_count": 19,
+ "generated": "2026-12-31T20:00:00+00:00",
+ "data_end_ts": 1798747200,
+ "raw_signal_count": 20,
  "count": 5,
  "signals": [
+  {
+   "id": "engulf_manip:solusd:1798736400",
+   "strategy": "engulf_manip",
+   "regime": null,
+   "risk_mult": 1.0,
+   "pair": "solusd",
+   "symbol": "SOLUSD",
+   "class": "crypto",
+   "dir": "bear",
+   "stop": 63.14807143,
+   "ref_entry": 59.29,
+   "pivot": null,
+   "rr": 2.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1798736400,
+   "created_ts": 1798747200,
+   "expiry_ts": 1798779600,
+   "state": "triggered",
+   "cofire": [
+    "engulf_manip"
+   ],
+   "cofire_dirs": [
+    "engulf_manip:bear"
+   ],
+   "suppressed": 0
+  },
   {
    "id": "cam_rev:gbpusd:1798712100",
    "strategy": "cam_rev",
@@ -22,7 +50,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798712100,
-   "created_ts": 1798743600,
+   "created_ts": 1798747200,
    "expiry_ts": 1798719300,
    "state": "triggered",
    "cofire": [
@@ -52,7 +80,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798710300,
-   "created_ts": 1798743600,
+   "created_ts": 1798747200,
    "expiry_ts": 1798717500,
    "state": "triggered",
    "cofire": [
@@ -82,7 +110,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798702200,
-   "created_ts": 1798743600,
+   "created_ts": 1798747200,
    "expiry_ts": 1798709400,
    "state": "triggered",
    "cofire": [
@@ -110,7 +138,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798686000,
-   "created_ts": 1798743600,
+   "created_ts": 1798747200,
    "expiry_ts": 1798729200,
    "state": "triggered",
    "cofire": [
@@ -118,34 +146,6 @@
    ],
    "cofire_dirs": [
     "twob_ix:bear"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "cam_rev:de40:1798658100",
-   "strategy": "cam_rev",
-   "regime": "range",
-   "risk_mult": 0.75,
-   "pair": "de40",
-   "symbol": "DE40",
-   "class": "index",
-   "dir": "bear",
-   "stop": 26600.3675,
-   "ref_entry": 26556.2,
-   "pivot": 26564.975,
-   "rr": 1.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1798658100,
-   "created_ts": 1798743600,
-   "expiry_ts": 1798665300,
-   "state": "triggered",
-   "cofire": [
-    "cam_rev"
-   ],
-   "cofire_dirs": [
-    "cam_rev:bear"
    ],
    "suppressed": 0
   }
