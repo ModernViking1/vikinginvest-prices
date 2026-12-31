@@ -1,10 +1,40 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31T09:00:00+00:00",
- "data_end_ts": 1798707600,
- "raw_signal_count": 25,
+ "generated": "2026-12-31T10:00:00+00:00",
+ "data_end_ts": 1798711200,
+ "raw_signal_count": 30,
  "count": 5,
  "signals": [
+  {
+   "id": "cam_rev:ftse100:1798710300",
+   "strategy": "cam_rev",
+   "regime": "strong",
+   "risk_mult": 1.5,
+   "pair": "ftse100",
+   "symbol": "FTSE100",
+   "class": "index",
+   "dir": "bear",
+   "stop": 10966.66875,
+   "ref_entry": 10937.0,
+   "pivot": 10944.7375,
+   "rr": 1.0,
+   "r_pct": 1.0,
+   "entry_mode": "limit",
+   "demo_only": false,
+   "trigger_ts": 1798710300,
+   "created_ts": 1798711200,
+   "expiry_ts": 1798717500,
+   "state": "triggered",
+   "cofire": [
+    "cam_rev",
+    "twob_ix"
+   ],
+   "cofire_dirs": [
+    "cam_rev:bear",
+    "twob_ix:bull"
+   ],
+   "suppressed": 1
+  },
   {
    "id": "cam_rev:usdcad:1798702200",
    "strategy": "cam_rev",
@@ -22,7 +52,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798702200,
-   "created_ts": 1798707600,
+   "created_ts": 1798711200,
    "expiry_ts": 1798709400,
    "state": "triggered",
    "cofire": [
@@ -30,34 +60,6 @@
    ],
    "cofire_dirs": [
     "cam_rev:bull"
-   ],
-   "suppressed": 0
-  },
-  {
-   "id": "twob_ix:ftse100:1798686000",
-   "strategy": "twob_ix",
-   "regime": null,
-   "risk_mult": 1.0,
-   "pair": "ftse100",
-   "symbol": "FTSE100",
-   "class": "index",
-   "dir": "bull",
-   "stop": 10912.26071429,
-   "ref_entry": 10924.0,
-   "pivot": null,
-   "rr": 2.0,
-   "r_pct": 1.0,
-   "entry_mode": "limit",
-   "demo_only": false,
-   "trigger_ts": 1798686000,
-   "created_ts": 1798707600,
-   "expiry_ts": 1798729200,
-   "state": "triggered",
-   "cofire": [
-    "twob_ix"
-   ],
-   "cofire_dirs": [
-    "twob_ix:bull"
    ],
    "suppressed": 0
   },
@@ -78,7 +80,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798686000,
-   "created_ts": 1798707600,
+   "created_ts": 1798711200,
    "expiry_ts": 1798729200,
    "state": "triggered",
    "cofire": [
@@ -106,7 +108,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798658100,
-   "created_ts": 1798707600,
+   "created_ts": 1798711200,
    "expiry_ts": 1798665300,
    "state": "triggered",
    "cofire": [
@@ -134,7 +136,7 @@
    "entry_mode": "limit",
    "demo_only": false,
    "trigger_ts": 1798642800,
-   "created_ts": 1798707600,
+   "created_ts": 1798711200,
    "expiry_ts": 1798650000,
    "state": "triggered",
    "cofire": [
